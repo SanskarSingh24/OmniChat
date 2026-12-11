@@ -313,7 +313,7 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
             onClose();
             navigate("/documents");
           }}
-          className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#E6E1D6]"
+          className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
         >
           Manage Documents
           <ArrowUpRight className="h-3 w-3" />
@@ -321,24 +321,24 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
       }
     >
       {/* Hairline Tabs + Search */}
-      <div className="mb-4 flex flex-col gap-3 border-b border-[#DAD6CC] pb-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-5">
           <button
             type="button"
             onClick={() => setActiveTab("documents")}
             className={`relative inline-flex items-center gap-1.5 pb-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] transition-colors ${
               activeTab === "documents"
-                ? "text-[#111110]"
-                : "text-[#5C5A54] hover:text-[#111110]"
+                ? "text-[var(--text-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             <FileText className="h-3.5 w-3.5" />
             Uploaded Documents
-            <span className="rounded-[2px] bg-[#EFECE5] px-1.5 py-0.5 text-[10px] text-[#5C5A54]">
+            <span className="rounded-[2px] bg-[var(--bg-rail)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]">
               {documents.length}
             </span>
             {activeTab === "documents" && (
-              <span className="absolute bottom-[-13px] left-0 right-0 h-[2px] bg-[#B84A32]" />
+              <span className="absolute bottom-[-13px] left-0 right-0 h-[2px] bg-[var(--accent-terracotta)]" />
             )}
           </button>
 
@@ -347,25 +347,25 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
             onClick={() => setActiveTab("outputs")}
             className={`relative inline-flex items-center gap-1.5 pb-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] transition-colors ${
               activeTab === "outputs"
-                ? "text-[#111110]"
-                : "text-[#5C5A54] hover:text-[#111110]"
+                ? "text-[var(--text-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             <Code2 className="h-3.5 w-3.5" />
             Generated Files & Outputs
             {allArtifacts.length > 0 && (
-              <span className="rounded-[2px] bg-[#EFECE5] px-1.5 py-0.5 text-[10px] text-[#5C5A54]">
+              <span className="rounded-[2px] bg-[var(--bg-rail)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]">
                 {allArtifacts.length}
               </span>
             )}
             {activeTab === "outputs" && (
-              <span className="absolute bottom-[-13px] left-0 right-0 h-[2px] bg-[#B84A32]" />
+              <span className="absolute bottom-[-13px] left-0 right-0 h-[2px] bg-[var(--accent-terracotta)]" />
             )}
           </button>
         </div>
 
         <div className="relative w-full sm:w-56">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#8A847A]" />
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
           <input
             type="text"
             value={searchQuery}
@@ -375,7 +375,7 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
                 ? "Filter documents..."
                 : "Filter generated files..."
             }
-            className="w-full rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-1.5 pl-8 pr-2.5 text-xs text-[#111110] placeholder:text-[#8A847A] focus:border-[#111110] focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none"
           />
         </div>
       </div>
@@ -383,51 +383,51 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
       {/* Tab 1: Uploaded Documents */}
       {activeTab === "documents" ? (
         filteredDocuments.length === 0 ? (
-          <div className="rounded-[2px] border border-dashed border-[#B8B3A8] bg-[#EFECE5]/60 px-6 py-10 text-center">
-            <FolderOpen className="mx-auto h-6 w-6 text-[#8A847A]" />
-            <p className="mt-2.5 text-sm font-medium text-[#111110]">
+          <div className="rounded-[2px] border border-dashed border-[var(--bracket-mark)] bg-[var(--bg-rail)]/60 px-6 py-10 text-center">
+            <FolderOpen className="mx-auto h-6 w-6 text-[var(--text-muted)]" />
+            <p className="mt-2.5 text-sm font-medium text-[var(--text-primary)]">
               {documents.length === 0
                 ? "No uploaded documents yet."
                 : "No documents match your filter."}
             </p>
-            <p className="mt-1 text-xs text-[#5C5A54]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Upload PDF, DOCX, CSV, or TXT files directly from the chat composer or Documents page.
             </p>
           </div>
         ) : (
-          <div className="max-h-[55vh] divide-y divide-[#DAD6CC] overflow-y-auto rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE]">
+          <div className="max-h-[55vh] divide-y divide-[var(--border-hairline)] overflow-y-auto rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
             {filteredDocuments.map((doc) => {
               const isAttached = attachedDocumentIds.includes(doc.id);
               const isReady = doc.status === "ready";
               return (
                 <div
                   key={doc.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#E6E1D6]/60"
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--bg-hover)]/60"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="truncate text-sm font-medium text-[#111110]">
+                      <span className="truncate text-sm font-medium text-[var(--text-primary)]">
                         {doc.filename}
                       </span>
-                      <span className="rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#5C5A54]">
+                      <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--text-secondary)]">
                         {formatMimeShort(doc.mime_type)}
                       </span>
                       {doc.status === "ready" ? (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#EAF0EC] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#2D5A43]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#2D5A43]" />
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--accent-sage-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[var(--accent-sage)]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)]" />
                           READY
                         </span>
                       ) : doc.status === "failed" ? (
-                        <span className="rounded-[2px] bg-[#A63A2B]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#A63A2B]">
+                        <span className="rounded-[2px] bg-[var(--accent-error)]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[var(--accent-error)]">
                           FAILED
                         </span>
                       ) : (
-                        <span className="rounded-[2px] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#5C5A54]">
+                        <span className="rounded-[2px] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--text-secondary)]">
                           {doc.status}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 font-mono text-[10px] text-[#8A847A]">
+                    <p className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
                       {formatFileSize(doc.file_size)}
                       {typeof doc.chunk_count === "number"
                         ? ` · ${doc.chunk_count} chunks`
@@ -444,8 +444,8 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
                     onClick={() => onToggleAttachDocument(doc.id)}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                       isAttached
-                        ? "border-[#111110] bg-[#111110] text-[#FAF9F5]"
-                        : "border-[#DAD6CC] bg-[#FAF9F5] text-[#111110] hover:border-[#111110] hover:bg-[#E6E1D6]"
+                        ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                     }`}
                   >
                     <Paperclip className="h-3 w-3" />
@@ -457,20 +457,20 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
           </div>
         )
       ) : loadingOutputs && allArtifacts.length === 0 ? (
-        <div className="flex items-center justify-center gap-2 py-12 font-mono text-xs text-[#5C5A54]">
+        <div className="flex items-center justify-center gap-2 py-12 font-mono text-xs text-[var(--text-secondary)]">
           <Loader2 className="h-4 w-4 animate-spin" />
           Scanning conversations for generated files...
         </div>
       ) : filteredArtifacts.length === 0 ? (
-        <div className="rounded-[2px] border border-dashed border-[#B8B3A8] bg-[#EFECE5]/60 px-6 py-10 text-center">
-          <Code2 className="mx-auto h-6 w-6 text-[#8A847A]" />
-          <p className="mt-2.5 text-sm font-medium text-[#111110]">
+        <div className="rounded-[2px] border border-dashed border-[var(--bracket-mark)] bg-[var(--bg-rail)]/60 px-6 py-10 text-center">
+          <Code2 className="mx-auto h-6 w-6 text-[var(--text-muted)]" />
+          <p className="mt-2.5 text-sm font-medium text-[var(--text-primary)]">
             {allArtifacts.length === 0
               ? "Files and code outputs generated in your conversations will appear here."
               : "No generated outputs match your filter."}
           </p>
           {loadingOutputs && (
-            <p className="mt-1.5 font-mono text-[10px] text-[#5C5A54]">
+            <p className="mt-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
               Scanning remaining conversations...
             </p>
           )}
@@ -478,7 +478,7 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
       ) : (
         <div className="max-h-[55vh] space-y-3 overflow-y-auto pr-1">
           {loadingOutputs && (
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-[#5C5A54]">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
               <Loader2 className="h-3 w-3 animate-spin" />
               Loading more conversation outputs...
             </div>
@@ -494,19 +494,19 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
             return (
               <div
                 key={artifact.id}
-                className="overflow-hidden rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE]"
+                className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DAD6CC] bg-[#EFECE5] px-3.5 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-rail)] px-3.5 py-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="truncate font-mono text-xs font-semibold text-[#111110]">
+                      <span className="truncate font-mono text-xs font-semibold text-[var(--text-primary)]">
                         {artifact.filename}
                       </span>
-                      <span className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#5C5A54]">
+                      <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--text-secondary)]">
                         {artifact.language}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#8A847A]">
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-muted)]">
                       From: {artifact.conversationTitle}
                       {artifact.createdAt
                         ? ` · ${formatShortDate(artifact.createdAt)}`
@@ -518,11 +518,11 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
                     <button
                       type="button"
                       onClick={() => void handleCopyArtifact(artifact)}
-                      className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#E6E1D6]"
+                      className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                     >
                       {isCopied ? (
                         <>
-                          <Check className="h-3 w-3 text-[#2D5A43]" />
+                          <Check className="h-3 w-3 text-[var(--accent-sage)]" />
                           Copied
                         </>
                       ) : (
@@ -536,7 +536,7 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDownloadArtifact(artifact)}
-                      className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#E6E1D6]"
+                      className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                     >
                       <Download className="h-3 w-3" />
                       Download
@@ -551,7 +551,7 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
                             onClose();
                           }
                         }}
-                        className="inline-flex items-center gap-1 rounded-[2px] border border-[#111110] bg-[#111110] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[#FAF9F5] transition-opacity hover:opacity-90"
+                        className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[var(--btn-primary-text)] transition-opacity hover:opacity-90"
                       >
                         Open Chat
                       </button>

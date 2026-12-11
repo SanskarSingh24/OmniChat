@@ -20,6 +20,8 @@ class AuthenticatedUser:
     id: str
     email: str | None
     access_token: str
+    display_name: str | None = None
+    avatar_url: str | None = None
 
 
 @lru_cache(maxsize=4)
@@ -88,4 +90,32 @@ def verify_supabase_jwt(token: str) -> AuthenticatedUser:
     raw_email = payload.get("email")
     email = raw_email if isinstance(raw_email, str) else None
 
-    return AuthenticatedUser(id=user_id, email=email, access_token=token)
+    display_name: str | None = None
+    avatar_url: str | None = None
+    raw_meta = payload.get("user_metadata")
+    if isinstance(raw_meta, dict):
+        for key in (
+            "display_name",
+            "full_name",
+            "name",
+            "user_name",
+            "preferred_username",
+        ):
+            candidate = raw_meta.get(key)
+            if isinstance(candidate, str) and candidate.strip():
+                display_name = candidate.strip()[:100]
+                break
+
+        for avatar_key in ("avatar_url", "picture"):
+            candidate_avatar = raw_meta.get(avatar_key)
+            if isinstance(candidate_avatar, str) and candidate_avatar.strip():
+                avatar_url = candidate_avatar.strip()[:2048]
+                break
+
+    return AuthenticatedUser(
+        id=user_id,
+        email=email,
+        access_token=token,
+        display_name=display_name,
+        avatar_url=avatar_url,
+    )

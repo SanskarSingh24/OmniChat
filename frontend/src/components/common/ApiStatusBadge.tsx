@@ -33,21 +33,21 @@ export function ApiStatusBadge() {
 
   const statusConfig = {
     connecting: {
-      dotClass: "bg-[#8A847A] animate-pulse",
-      textClass: "text-[#5C5A54]",
-      borderClass: "border-[#DAD6CC] bg-[#EFECE5]",
+      dotClass: "bg-[var(--text-muted)] animate-pulse",
+      textClass: "text-[var(--text-secondary)]",
+      borderClass: "border-[var(--border-hairline)] bg-[var(--bg-rail)]",
       label: "Connecting",
     },
     connected: {
-      dotClass: "bg-[#2D5A43]",
-      textClass: "text-[#2D5A43]",
-      borderClass: "border-[#2D5A43]/30 bg-[#EAF0EC]",
+      dotClass: "bg-[var(--accent-sage)]",
+      textClass: "text-[var(--accent-sage)]",
+      borderClass: "border-[var(--accent-sage)]/30 bg-[var(--accent-sage-tint)]",
       label: `API v${version}`,
     },
     offline: {
-      dotClass: "bg-[#A63A2B]",
-      textClass: "text-[#A63A2B]",
-      borderClass: "border-[#A63A2B]/35 bg-[#FAF9F5]",
+      dotClass: "bg-[var(--accent-error)]",
+      textClass: "text-[var(--accent-error)]",
+      borderClass: "border-[var(--accent-error)]/35 bg-[var(--bg-surface)]",
       label: "API Offline",
     },
   }[status];
@@ -68,7 +68,7 @@ export function ApiStatusBadge() {
         disabled={status === "connecting" || isRefreshing}
         title="Refresh API status"
         aria-label="Refresh API status"
-        className="ml-0.5 rounded-[2px] p-0.5 text-[#5C5A54] transition-colors duration-150 hover:bg-[#EFECE5] hover:text-[#111110] disabled:cursor-not-allowed disabled:opacity-50"
+        className="ml-0.5 rounded-[2px] p-0.5 text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <RefreshCw
           className={`h-3 w-3 ${isRefreshing || status === "connecting" ? "animate-spin" : ""}`}

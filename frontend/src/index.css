@@ -1,22 +1,23 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-canvas: #F5F3EE;
-  --color-sand: #EFECE5;
-  --color-paper: #FAF9F5;
-  --color-ink: #111110;
-  --color-charcoal: #5C5A54;
-  --color-muted: #8A847A;
-  --color-hairline: #DAD6CC;
-  --color-bracket: #B8B3A8;
-  --color-error: #A63A2B;
-  --color-success: #2D5A43;
-  --color-sage: #2D5A43;
-  --color-sage-tint: #EAF0EC;
-  --color-terracotta: #B84A32;
-  --color-sand-hover: #E6E1D6;
+  --color-canvas: var(--bg-canvas);
+  --color-sand: var(--bg-rail);
+  --color-paper: var(--bg-surface);
+  --color-ink: var(--text-primary);
+  --color-charcoal: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-bracket: var(--bracket-mark);
+  --color-error: var(--accent-error);
+  --color-success: var(--accent-sage);
+  --color-sage: var(--accent-sage);
+  --color-sage-tint: var(--accent-sage-tint);
+  --color-terracotta: var(--accent-terracotta);
+  --color-sand-hover: var(--bg-hover);
   --color-code-bg: #141413;
-  --shadow-float: 0 1px 3px rgba(17, 17, 16, 0.05);
+  --shadow-float: var(--shadow-float);
 
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -33,19 +34,34 @@
   :root {
     color-scheme: light;
     --bg-canvas: #F5F3EE;
-    --bg-sand: #EFECE5;
-    --bg-paper: #FAF9F5;
-    --ink-primary: #111110;
-    --ink-secondary: #5C5A54;
-    --ink-muted: #8A847A;
+    --bg-rail: #EFECE5;
+    --bg-surface: #FAF9F5;
+    --bg-hover: #E6E1D6;
+    --text-primary: #111110;
+    --text-secondary: #5C5A54;
+    --text-muted: #8A847A;
     --border-hairline: #DAD6CC;
     --bracket-mark: #B8B3A8;
-    --status-error: #A63A2B;
-    --status-success: #2D5A43;
-    --status-sage-tint: #EAF0EC;
+    --btn-primary-bg: #111110;
+    --btn-primary-text: #FAF9F5;
+    --btn-primary-hover: #2A2926;
+    --accent-sage: #2D5A43;
+    --accent-sage-tint: #EAF0EC;
+    --accent-error: #A63A2B;
     --accent-terracotta: #B84A32;
-    --surface-sand-hover: #E6E1D6;
     --shadow-float: 0 1px 3px rgba(17, 17, 16, 0.05);
+
+    /* Legacy token aliases */
+    --bg-sand: var(--bg-rail);
+    --bg-paper: var(--bg-surface);
+    --ink-primary: var(--text-primary);
+    --ink-secondary: var(--text-secondary);
+    --ink-muted: var(--text-muted);
+    --status-error: var(--accent-error);
+    --status-success: var(--accent-sage);
+    --status-sage-tint: var(--accent-sage-tint);
+    --surface-sand-hover: var(--bg-hover);
+
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     --duration-micro: 160ms;
     --duration-panel: 190ms;
@@ -53,11 +69,32 @@
     --duration-ambient: 34s;
   }
 
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #111110;
+    --bg-rail: #151412;
+    --bg-surface: #191816;
+    --bg-hover: #242320;
+    --text-primary: #F5F3EE;
+    --text-secondary: #B0ABA1;
+    --text-muted: #7D786F;
+    --border-hairline: #2E2C28;
+    --bracket-mark: #555148;
+    --btn-primary-bg: #F5F3EE;
+    --btn-primary-text: #111110;
+    --btn-primary-hover: #E6E1D6;
+    --accent-sage: #4E9A73;
+    --accent-sage-tint: #1B2A22;
+    --accent-error: #D96B5B;
+    --accent-terracotta: #D16047;
+    --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
   html,
   body {
     min-height: 100%;
     background-color: var(--bg-canvas);
-    color: var(--ink-primary);
+    color: var(--text-primary);
     font-family: var(--font-sans);
   }
 }
@@ -136,11 +173,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DAD6CC;
+  background: var(--border-hairline);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8B3A8;
+  background: var(--bracket-mark);
 }
 
 /* ============================================================================

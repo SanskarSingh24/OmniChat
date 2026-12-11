@@ -14,6 +14,8 @@ import { isSupabaseConfigured, supabase } from "@/services/supabase";
 import { getMyProfile } from "@/services/userService";
 import type { UserProfile } from "@/types/user";
 
+export type OAuthProvider = "google" | "github";
+
 interface AuthContextValue {
   session: Session | null;
   user: User | null;
@@ -21,6 +23,7 @@ interface AuthContextValue {
   loading: boolean;
   profileError: string | null;
   refreshProfile: () => Promise<UserProfile | null>;
+  signInWithOAuth: (provider: OAuthProvider) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -88,6 +91,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     return loadProfileForSession(activeSession);
   }, [loadProfileForSession]);
+
+  const signInWithOAuth = useCallback(
+    async (provider: OAuthProvider): Promise<void> => {
+      if (!isSupabaseConfigured) {
+        throw new Error(
+          "Authentication is not configured. Please check Supabase environment variables.",
+        );
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (error) {
+        throw new Error(error.message || `Unable to sign in with ${provider}.`);
+      }
+    },
+    [],
+  );
 
   const signOut = useCallback(async (): Promise<void> => {
     await supabase.auth.signOut();
@@ -179,6 +202,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading,
         profileError,
         refreshProfile,
+        signInWithOAuth,
         signOut,
       }}
     >

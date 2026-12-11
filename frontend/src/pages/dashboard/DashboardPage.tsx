@@ -19,13 +19,14 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { UserAccountMenu } from "@/components/common/UserAccountMenu";
 import {
   WorkspaceDropdown,
   WorkspaceNavTabs,
 } from "@/components/common/WorkspaceNav";
 import { Badge } from "@/components/ui/Badge";
-import { BrandMark } from "@/components/ui/BrandMark";
+import { OmniChatLogo } from "@/components/OmniChatLogo";
 import { buttonClasses } from "@/components/ui/Button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -71,7 +72,7 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
 
   if (series.length === 0) {
     return (
-      <div className="flex h-48 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] font-mono text-[11px] uppercase tracking-[0.06em] text-[#8A847A]">
+      <div className="flex h-48 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
         No daily activity recorded in this window.
       </div>
     );
@@ -89,34 +90,34 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-        <div className="flex items-center gap-4 uppercase tracking-[0.05em] text-[#5C5A54]">
+        <div className="flex items-center gap-4 uppercase tracking-[0.05em] text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[1px] bg-[#111110]" />
+            <span className="h-2.5 w-2.5 rounded-[1px] bg-[var(--text-primary)]" />
             Requests
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[1px] bg-[#A63A2B]" />
+            <span className="h-2.5 w-2.5 rounded-[1px] bg-[var(--accent-error)]" />
             Errors
           </span>
         </div>
 
         {hoveredPoint ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] px-3 py-1 text-[11px] text-[#111110]">
+          <div className="flex flex-wrap items-center gap-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-[11px] text-[var(--text-primary)]">
             <span className="font-semibold">{hoveredPoint.date}</span>
             <span>Requests: {formatNumber(hoveredPoint.requests)}</span>
             <span>Tokens: {formatNumber(hoveredPoint.tokens)}</span>
-            <span className="text-[#A63A2B]">
+            <span className="text-[var(--accent-error)]">
               Errors: {formatNumber(hoveredPoint.errors)}
             </span>
           </div>
         ) : (
-          <span className="text-[11px] text-[#8A847A]">
+          <span className="text-[11px] text-[var(--text-muted)]">
             Hover any bar for daily breakdown
           </span>
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3">
+      <div className="overflow-x-auto rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
         <svg
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
           className="h-48 w-full min-w-[420px]"
@@ -129,7 +130,7 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
             y1={chartBottom}
             x2={svgWidth}
             y2={chartBottom}
-            stroke="#DAD6CC"
+            stroke="var(--border-hairline)"
             strokeWidth={1}
           />
 
@@ -172,7 +173,7 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
                   width={barWidth}
                   height={totalH}
                   rx={1}
-                  fill={isHovered ? "#5C5A54" : "#111110"}
+                  fill={isHovered ? "var(--text-secondary)" : "var(--text-primary)"}
                   className="animate-chart-bar"
                   style={
                     {
@@ -189,7 +190,7 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
                     width={barWidth}
                     height={Math.min(errorH, totalH)}
                     rx={1}
-                    fill="#A63A2B"
+                    fill="var(--accent-error)"
                     className="animate-chart-bar"
                     style={
                       {
@@ -205,7 +206,7 @@ function DailyActivityChart({ series }: { series: DailyUsagePoint[] }) {
                     x={x + barWidth / 2}
                     y={svgHeight - 8}
                     textAnchor="middle"
-                    fill="#8A847A"
+                    fill="var(--text-muted)"
                     fontSize={10}
                     fontFamily="'IBM Plex Mono', monospace"
                   >
@@ -281,18 +282,18 @@ export function DashboardPage() {
     (data?.total_prompt_tokens ?? 0) + (data?.total_completion_tokens ?? 0);
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE] text-[#111110]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#DAD6CC] bg-[#F5F3EE] px-4 py-2.5 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <Link to="/chat" aria-label="OmniChat Workspace">
-            <BrandMark size="sm" subtitle="Analytics" />
+            <OmniChatLogo size="sm" subtitle="Analytics" />
           </Link>
 
           <WorkspaceNavTabs />
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-0.5 font-mono text-[11px]">
+            <div className="inline-flex rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 font-mono text-[11px]">
               {([7, 30, 90] as const).map((d) => (
                 <button
                   key={d}
@@ -300,14 +301,16 @@ export function DashboardPage() {
                   onClick={() => setDays(d)}
                   className={`rounded-[2px] px-2.5 py-1 font-medium uppercase transition-colors duration-150 ${
                     days === d
-                      ? "bg-[#111110] text-[#FAF9F5]"
-                      : "text-[#5C5A54] hover:text-[#111110]"
+                      ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {d}d
                 </button>
               ))}
             </div>
+
+            <ThemeToggle iconOnly className="h-8 w-8" />
 
             <button
               type="button"
@@ -335,7 +338,7 @@ export function DashboardPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3.5 text-xs text-[#A63A2B]"
+            className="flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3.5 text-xs text-[var(--accent-error)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
@@ -343,16 +346,16 @@ export function DashboardPage() {
         )}
 
         {loading && !data ? (
-          <div className="py-16 text-center font-mono text-xs uppercase tracking-[0.06em] text-[#8A847A]">
+          <div className="py-16 text-center font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
             Loading your usage metrics...
           </div>
         ) : data && data.total_requests === 0 ? (
-          <div className="corner-brackets mx-auto mt-10 max-w-md rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-8 text-center">
-            <BarChart3 className="mx-auto h-8 w-8 text-[#111110]" />
-            <h2 className="mt-4 font-serif text-2xl text-[#111110]">
+          <div className="corner-brackets mx-auto mt-10 max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+            <BarChart3 className="mx-auto h-8 w-8 text-[var(--text-primary)]" />
+            <h2 className="mt-4 font-serif text-2xl text-[var(--text-primary)]">
               No usage data in the last {days} days
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#5C5A54]">
+            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               Start chatting with cloud models in OmniChat to see token usage,
               latency trends, and smart recovery insights here.
             </p>
@@ -373,103 +376,103 @@ export function DashboardPage() {
           <>
             {/* KPI Cards Row */}
             <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                   <span>Total Requests</span>
-                  <Activity className="h-3.5 w-3.5 text-[#111110]" />
+                  <Activity className="h-3.5 w-3.5 text-[var(--text-primary)]" />
                 </div>
-                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                   <AnimatedMetric value={data.total_requests} />
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase text-[#8A847A]">
+                <p className="mt-1 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                   Last {data.days} days
                 </p>
               </div>
 
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                   <span>Success Rate</span>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#2D5A43]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-sage)]" />
                 </div>
-                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                   <AnimatedMetric
                     value={data.success_rate}
                     decimals={1}
                     suffix="%"
                   />
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase text-[#A63A2B]">
+                <p className="mt-1 font-mono text-[10px] uppercase text-[var(--accent-error)]">
                   {data.error_count} errors
                 </p>
               </div>
 
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                   <span>Avg Latency</span>
-                  <Clock className="h-3.5 w-3.5 text-[#111110]" />
+                  <Clock className="h-3.5 w-3.5 text-[var(--text-primary)]" />
                 </div>
-                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                   {data.avg_latency_ms !== null ? (
                     <AnimatedMetric value={data.avg_latency_ms} suffix=" ms" />
                   ) : (
                     "—"
                   )}
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase text-[#8A847A]">
+                <p className="mt-1 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                   End-to-end cloud stream
                 </p>
               </div>
 
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                   <span>Total Tokens</span>
-                  <Coins className="h-3.5 w-3.5 text-[#111110]" />
+                  <Coins className="h-3.5 w-3.5 text-[var(--text-primary)]" />
                 </div>
-                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                   <AnimatedMetric value={totalTokens} />
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase text-[#8A847A]">
+                <p className="mt-1 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                   {formatNumber(data.total_prompt_tokens)} in ·{" "}
                   {formatNumber(data.total_completion_tokens)} out
                 </p>
               </div>
 
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                   <span>Recoveries</span>
-                  <RefreshCcw className="h-3.5 w-3.5 text-[#111110]" />
+                  <RefreshCcw className="h-3.5 w-3.5 text-[var(--text-primary)]" />
                 </div>
-                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                   <AnimatedMetric value={data.recovery_count} />
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase text-[#8A847A]">
+                <p className="mt-1 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                   Auto-recovered streams
                 </p>
               </div>
             </section>
 
             {/* Daily Activity Chart */}
-            <section className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-5">
-              <h2 className="mb-3 font-serif text-xl text-[#111110]">
+            <section className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+              <h2 className="mb-3 font-serif text-xl text-[var(--text-primary)]">
                 Daily Activity (UTC)
               </h2>
               <DailyActivityChart series={data.daily_series} />
             </section>
 
             {/* Model Breakdown Table */}
-            <section className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-5">
-              <h2 className="mb-3 font-serif text-xl text-[#111110]">
+            <section className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+              <h2 className="mb-3 font-serif text-xl text-[var(--text-primary)]">
                 Usage by Model
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                    <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                       <th className="py-2.5 pr-4 font-semibold">
                         <button
                           type="button"
                           onClick={() => toggleSort("model_id")}
-                          className="inline-flex items-center gap-1 hover:text-[#111110]"
+                          className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
                         >
                           Model
                           <ArrowUpDown className="h-3 w-3" />
@@ -480,7 +483,7 @@ export function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("requests")}
-                          className="inline-flex items-center gap-1 hover:text-[#111110]"
+                          className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
                         >
                           Requests
                           <ArrowUpDown className="h-3 w-3" />
@@ -493,7 +496,7 @@ export function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("avg_latency_ms")}
-                          className="inline-flex items-center gap-1 hover:text-[#111110]"
+                          className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
                         >
                           Avg Latency
                           <ArrowUpDown className="h-3 w-3" />
@@ -503,7 +506,7 @@ export function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort("total_tokens")}
-                          className="inline-flex items-center gap-1 hover:text-[#111110]"
+                          className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
                         >
                           Total Tokens
                           <ArrowUpDown className="h-3 w-3" />
@@ -511,40 +514,40 @@ export function DashboardPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DAD6CC]">
+                  <tbody className="divide-y divide-[var(--border-hairline)]">
                     {sortedModels.map((m) => (
                       <tr
                         key={`${m.provider_id}:${m.model_id}`}
-                        className="hover:bg-[#EFECE5]/60"
+                        className="hover:bg-[var(--bg-rail)]/60"
                       >
-                        <td className="py-2.5 pr-4 font-mono text-[11px] font-medium text-[#111110]">
+                        <td className="py-2.5 pr-4 font-mono text-[11px] font-medium text-[var(--text-primary)]">
                           {m.model_id}
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-[11px] uppercase text-[#5C5A54]">
+                        <td className="py-2.5 pr-4 font-mono text-[11px] uppercase text-[var(--text-secondary)]">
                           {m.provider_id}
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-[#111110]">
+                        <td className="py-2.5 pr-4 font-mono text-[var(--text-primary)]">
                           {formatNumber(m.requests)}
                         </td>
                         <td className="py-2.5 pr-4 font-mono">
-                          <span className="text-[#2D5A43]">
+                          <span className="text-[var(--accent-sage)]">
                             {m.success_count}
                           </span>{" "}
                           /{" "}
-                          <span className="text-[#5C5A54]">
+                          <span className="text-[var(--text-secondary)]">
                             {m.recovered_count}
                           </span>{" "}
                           /{" "}
-                          <span className="text-[#A63A2B]">
+                          <span className="text-[var(--accent-error)]">
                             {m.error_count}
                           </span>
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-[#5C5A54]">
+                        <td className="py-2.5 pr-4 font-mono text-[var(--text-secondary)]">
                           {m.avg_latency_ms !== null
                             ? `${Math.round(m.avg_latency_ms)} ms`
                             : "—"}
                         </td>
-                        <td className="py-2.5 text-right font-mono text-[#111110]">
+                        <td className="py-2.5 text-right font-mono text-[var(--text-primary)]">
                           {formatNumber(m.total_tokens)}
                         </td>
                       </tr>
@@ -555,14 +558,14 @@ export function DashboardPage() {
             </section>
 
             {/* Recent Logs Table */}
-            <section className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-5">
-              <h2 className="mb-3 font-serif text-xl text-[#111110]">
+            <section className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+              <h2 className="mb-3 font-serif text-xl text-[var(--text-primary)]">
                 Recent Activity (Latest {data.recent_logs.length})
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                    <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                       <th className="py-2.5 pr-4 font-semibold">Status</th>
                       <th className="py-2.5 pr-4 font-semibold">Model</th>
                       <th className="py-2.5 pr-4 font-semibold">Latency</th>
@@ -570,12 +573,12 @@ export function DashboardPage() {
                       <th className="py-2.5 text-right font-semibold">Time</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DAD6CC]">
+                  <tbody className="divide-y divide-[var(--border-hairline)]">
                     {data.recent_logs.map((log) => {
                       const tokens =
                         (log.prompt_tokens ?? 0) + (log.completion_tokens ?? 0);
                       return (
-                        <tr key={log.id} className="hover:bg-[#EFECE5]/60">
+                        <tr key={log.id} className="hover:bg-[var(--bg-rail)]/60">
                           <td className="py-2.5 pr-4">
                             {log.status === "success" && (
                               <Badge variant="success">success</Badge>
@@ -592,18 +595,18 @@ export function DashboardPage() {
                               </Badge>
                             )}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[11px] font-medium text-[#111110]">
+                          <td className="py-2.5 pr-4 font-mono text-[11px] font-medium text-[var(--text-primary)]">
                             {log.model_id ?? "—"}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[#5C5A54]">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--text-secondary)]">
                             {log.latency_ms !== null
                               ? `${log.latency_ms} ms`
                               : "—"}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[#5C5A54]">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--text-secondary)]">
                             {tokens > 0 ? formatNumber(tokens) : "—"}
                           </td>
-                          <td className="py-2.5 text-right font-mono text-[11px] text-[#5C5A54]">
+                          <td className="py-2.5 text-right font-mono text-[11px] text-[var(--text-secondary)]">
                             {new Date(log.created_at).toLocaleString()}
                           </td>
                         </tr>

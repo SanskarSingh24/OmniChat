@@ -26,7 +26,7 @@ export const UploadStageProgress: React.FC<UploadStageProgressProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-[1px] bg-[#DAD6CC] ${
+      className={`relative w-full overflow-hidden rounded-[1px] bg-[var(--border-hairline)] ${
         compact ? "h-[2px]" : "h-1"
       }`}
       role="progressbar"
@@ -36,14 +36,14 @@ export const UploadStageProgress: React.FC<UploadStageProgressProps> = ({
     >
       <div
         className={`h-full w-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isReady ? "bg-[#2D5A43]" : "bg-[#111110]"
+          isReady ? "bg-[var(--accent-sage)]" : "bg-[var(--text-primary)]"
         }`}
         style={{ transform: `scaleX(${ratio})` }}
       />
       {!isReady && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[#FAF9F5]/45 animate-indeterminate-sweep"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[var(--bg-surface)]/45 animate-indeterminate-sweep"
         />
       )}
     </div>

@@ -17,20 +17,20 @@ export function CitationSources({ citations }: CitationSourcesProps) {
     citations.find((c) => c.index === selectedIndex) ?? null;
 
   return (
-    <div className="mt-4 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] p-3 text-xs">
+    <div className="mt-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] p-3 text-xs">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-2 text-left font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#111110]"
+        className="flex w-full items-center justify-between gap-2 text-left font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-primary)]"
       >
         <span className="inline-flex items-center gap-1.5">
-          <BookMarked className="h-3.5 w-3.5 text-[#5C5A54]" />
+          <BookMarked className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
           Sources ({citations.length})
         </span>
         {expanded ? (
-          <ChevronUp className="h-3.5 w-3.5 text-[#5C5A54]" />
+          <ChevronUp className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
         ) : (
-          <ChevronDown className="h-3.5 w-3.5 text-[#5C5A54]" />
+          <ChevronDown className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
         )}
       </button>
 
@@ -57,8 +57,8 @@ export function CitationSources({ citations }: CitationSourcesProps) {
                   }
                   className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-1 font-mono text-[11px] transition-colors duration-150 ${
                     isSelected
-                      ? "border-[#111110] bg-[#111110] text-[#FAF9F5]"
-                      : "border-[#DAD6CC] bg-[#FAF9F5] text-[#111110] hover:border-[#111110]"
+                      ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
                   }`}
                 >
                   <span className="font-semibold">[{c.index}]</span>
@@ -67,7 +67,9 @@ export function CitationSources({ citations }: CitationSourcesProps) {
                   </span>
                   <span
                     className={
-                      isSelected ? "text-[#B8B3A8]" : "text-[#8A847A]"
+                      isSelected
+                        ? "text-[var(--btn-primary-text)]/70"
+                        : "text-[var(--text-muted)]"
                     }
                   >
                     · {loc}
@@ -75,8 +77,8 @@ export function CitationSources({ citations }: CitationSourcesProps) {
                   <span
                     className={`rounded-[2px] px-1 py-0.5 text-[10px] ${
                       isSelected
-                        ? "bg-[#2A2926] text-[#FAF9F5]"
-                        : "bg-[#EFECE5] text-[#2D5A43]"
+                        ? "bg-[var(--btn-primary-hover)] text-[var(--btn-primary-text)]"
+                        : "bg-[var(--bg-rail)] text-[var(--accent-sage)]"
                     }`}
                   >
                     {simPct}%
@@ -87,10 +89,10 @@ export function CitationSources({ citations }: CitationSourcesProps) {
           </div>
 
           {activeCitation && (
-            <div className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-3 text-xs">
-              <div className="flex items-center justify-between gap-2 border-b border-[#DAD6CC] pb-2 font-mono text-[11px] text-[#5C5A54]">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#111110]">
-                  <FileText className="h-3.5 w-3.5 text-[#5C5A54]" />
+            <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2 font-mono text-[11px] text-[var(--text-secondary)]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                  <FileText className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                   [{activeCitation.index}] {activeCitation.filename}
                 </span>
                 <span className="uppercase">
@@ -99,7 +101,7 @@ export function CitationSources({ citations }: CitationSourcesProps) {
                     : `Chunk ${activeCitation.chunk_index + 1}`}
                 </span>
               </div>
-              <p className="mt-2 whitespace-pre-wrap leading-relaxed text-[#5C5A54]">
+              <p className="mt-2 whitespace-pre-wrap leading-relaxed text-[var(--text-secondary)]">
                 {activeCitation.excerpt}
               </p>
             </div>

@@ -16,13 +16,14 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { UserAccountMenu } from "@/components/common/UserAccountMenu";
 import {
   WorkspaceDropdown,
   WorkspaceNavTabs,
 } from "@/components/common/WorkspaceNav";
 import { Badge } from "@/components/ui/Badge";
-import { BrandMark } from "@/components/ui/BrandMark";
+import { OmniChatLogo } from "@/components/OmniChatLogo";
 import { buttonClasses } from "@/components/ui/Button";
 import {
   getAdminOverview,
@@ -77,15 +78,15 @@ function ToggleSwitch({
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-[2px] border transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${
         checked
-          ? "border-[#111110] bg-[#111110]"
-          : "border-[#DAD6CC] bg-[#EFECE5]"
+          ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)]"
+          : "border-[var(--border-hairline)] bg-[var(--bg-rail)]"
       }`}
     >
       <span
         className={`inline-block h-3.5 w-3.5 transform rounded-[1px] transition-transform duration-150 ${
           checked
-            ? "translate-x-4 bg-[#FAF9F5]"
-            : "translate-x-0.5 bg-[#8A847A]"
+            ? "translate-x-4 bg-[var(--btn-primary-text)]"
+            : "translate-x-0.5 bg-[var(--text-muted)]"
         }`}
       />
     </button>
@@ -211,15 +212,15 @@ export function AdminPage() {
 
   if (forbidden) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F3EE] px-4 text-[#111110]">
-        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-8 text-center">
-          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 text-[#A63A2B]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 text-[var(--text-primary)]">
+        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 text-[var(--accent-error)]">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 font-serif text-2xl text-[#111110]">
+          <h1 className="mt-4 font-serif text-2xl text-[var(--text-primary)]">
             403 — Administrator Access Required
           </h1>
-          <p className="mt-2 text-sm text-[#5C5A54]">
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
             The backend rejected this request because your account does not hold
             the admin role.
           </p>
@@ -239,17 +240,19 @@ export function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE] text-[#111110]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#DAD6CC] bg-[#F5F3EE] px-4 py-2.5 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2.5 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <Link to="/chat" aria-label="OmniChat Workspace">
-            <BrandMark size="sm" subtitle="Admin" />
+            <OmniChatLogo size="sm" subtitle="Admin" />
           </Link>
 
           <WorkspaceNavTabs />
 
           <div className="flex items-center gap-2">
+            <ThemeToggle iconOnly className="h-8 w-8" />
+
             <button
               type="button"
               onClick={() => void loadAll()}
@@ -272,7 +275,7 @@ export function AdminPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3.5 text-xs text-[#A63A2B]"
+            className="flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3.5 text-xs text-[var(--accent-error)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
@@ -280,7 +283,7 @@ export function AdminPage() {
         )}
 
         {savedBanner && (
-          <div className="flex items-center gap-2 rounded-[2px] border border-[#2D5A43]/40 bg-[#2D5A43]/10 p-3 text-xs text-[#2D5A43]">
+          <div className="flex items-center gap-2 rounded-[2px] border border-[var(--accent-sage)]/40 bg-[var(--accent-sage)]/10 p-3 text-xs text-[var(--accent-sage)]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{savedBanner}</span>
           </div>
@@ -294,62 +297,62 @@ export function AdminPage() {
                 label: "Total Users",
                 value: overview.total_users,
                 icon: Users,
-                tone: "text-[#111110]",
+                tone: "text-[var(--text-primary)]",
               },
               {
                 label: "Total Conversations",
                 value: overview.total_conversations,
                 icon: MessageSquare,
-                tone: "text-[#111110]",
+                tone: "text-[var(--text-primary)]",
               },
               {
                 label: "Total Documents",
                 value: overview.total_documents,
                 icon: FileText,
-                tone: "text-[#111110]",
+                tone: "text-[var(--text-primary)]",
               },
               {
                 label: "Requests (30d)",
                 value: overview.total_requests_30d,
                 icon: Activity,
-                tone: "text-[#111110]",
+                tone: "text-[var(--text-primary)]",
               },
               {
                 label: "Recoveries (30d)",
                 value: overview.recovery_events_30d,
                 icon: RefreshCw,
-                tone: "text-[#5C5A54]",
+                tone: "text-[var(--text-secondary)]",
               },
               {
                 label: "Errors (30d)",
                 value: overview.error_events_30d,
                 icon: AlertCircle,
-                tone: "text-[#A63A2B]",
+                tone: "text-[var(--accent-error)]",
               },
               {
                 label: "Active Providers",
                 value: overview.active_providers,
                 icon: Server,
-                tone: "text-[#2D5A43]",
+                tone: "text-[var(--accent-sage)]",
               },
               {
                 label: "Active Models",
                 value: overview.active_models,
                 icon: Cpu,
-                tone: "text-[#2D5A43]",
+                tone: "text-[var(--accent-sage)]",
               },
             ].map((kpi) => {
               const Icon = kpi.icon;
               return (
                 <div
                   key={kpi.label}
-                  className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4"
+                  className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
                 >
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                     <span>{kpi.label}</span>
                     <Icon className={`h-3.5 w-3.5 ${kpi.tone}`} />
                   </div>
-                  <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[#111110]">
+                  <p className="mt-2 font-mono text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
                     {kpi.value.toLocaleString()}
                   </p>
                 </div>
@@ -359,8 +362,8 @@ export function AdminPage() {
         )}
 
         {/* Tabbed Controls */}
-        <section className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-5">
-          <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-[#DAD6CC] pb-3.5">
+        <section className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] pb-3.5">
             {(
               [
                 {
@@ -394,8 +397,8 @@ export function AdminPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors duration-150 ${
                     active
-                      ? "border-[#111110] bg-[#111110] text-[#FAF9F5]"
-                      : "border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                      ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -406,7 +409,7 @@ export function AdminPage() {
           </div>
 
           {loading && providers.length === 0 ? (
-            <div className="py-12 text-center font-mono text-xs uppercase tracking-[0.06em] text-[#8A847A]">
+            <div className="py-12 text-center font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
               Loading platform registry...
             </div>
           ) : (
@@ -416,7 +419,7 @@ export function AdminPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                      <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                         <th className="py-2.5 pr-4 font-semibold">Provider</th>
                         <th className="py-2.5 pr-4 font-semibold">Mode</th>
                         <th className="py-2.5 pr-4 font-semibold">Base URL</th>
@@ -424,21 +427,21 @@ export function AdminPage() {
                         <th className="py-2.5 font-semibold">Health Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DAD6CC]">
+                    <tbody className="divide-y divide-[var(--border-hairline)]">
                       {providers.map((p) => (
-                        <tr key={p.id} className="hover:bg-[#EFECE5]/60">
+                        <tr key={p.id} className="hover:bg-[var(--bg-rail)]/60">
                           <td className="py-3 pr-4">
-                            <div className="font-semibold text-[#111110]">
+                            <div className="font-semibold text-[var(--text-primary)]">
                               {p.name}
                             </div>
-                            <div className="font-mono text-[11px] text-[#8A847A]">
+                            <div className="font-mono text-[11px] text-[var(--text-muted)]">
                               {p.id}
                             </div>
                           </td>
                           <td className="py-3 pr-4">
                             <Badge variant="neutral">{p.access_mode}</Badge>
                           </td>
-                          <td className="py-3 pr-4 font-mono text-[11px] text-[#5C5A54]">
+                          <td className="py-3 pr-4 font-mono text-[11px] text-[var(--text-secondary)]">
                             {p.base_url ?? "—"}
                           </td>
                           <td className="py-3 pr-4">
@@ -463,7 +466,7 @@ export function AdminPage() {
                                   status: e.target.value as ProviderStatus,
                                 })
                               }
-                              className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] px-2.5 py-1.5 font-mono text-[11px] uppercase text-[#111110] focus:border-[#111110] focus:outline-none disabled:opacity-50"
+                              className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] uppercase text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none disabled:opacity-50"
                             >
                               {STATUS_OPTIONS.map((opt) => (
                                 <option key={opt} value={opt}>
@@ -483,20 +486,20 @@ export function AdminPage() {
               {activeTab === "models" && (
                 <div className="space-y-4">
                   <div className="relative max-w-sm">
-                    <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8A847A]" />
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
                     <input
                       type="text"
                       value={modelSearch}
                       onChange={(e) => setModelSearch(e.target.value)}
                       placeholder="Search models by ID or provider..."
-                      className="w-full rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-2 pl-8 pr-3 text-xs text-[#111110] placeholder:text-[#8A847A] focus:border-[#111110] focus:outline-none"
+                      className="w-full rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none"
                     />
                   </div>
 
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                        <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                           <th className="py-2.5 pr-4 font-semibold">Model</th>
                           <th className="py-2.5 pr-4 font-semibold">
                             Provider / Mode
@@ -510,20 +513,20 @@ export function AdminPage() {
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DAD6CC]">
+                      <tbody className="divide-y divide-[var(--border-hairline)]">
                         {filteredModels.map((m) => (
-                          <tr key={m.id} className="hover:bg-[#EFECE5]/60">
+                          <tr key={m.id} className="hover:bg-[var(--bg-rail)]/60">
                             <td className="py-3 pr-4">
-                              <div className="font-semibold text-[#111110]">
+                              <div className="font-semibold text-[var(--text-primary)]">
                                 {m.display_name}
                               </div>
-                              <div className="font-mono text-[11px] text-[#8A847A]">
+                              <div className="font-mono text-[11px] text-[var(--text-muted)]">
                                 {m.id}
                               </div>
                             </td>
-                            <td className="py-3 pr-4 font-mono text-[11px] uppercase text-[#111110]">
+                            <td className="py-3 pr-4 font-mono text-[11px] uppercase text-[var(--text-primary)]">
                               {m.provider_id} ·{" "}
-                              <span className="text-[#5C5A54]">
+                              <span className="text-[var(--text-secondary)]">
                                 {m.access_mode}
                               </span>
                             </td>
@@ -561,7 +564,7 @@ export function AdminPage() {
                                     status: e.target.value as ProviderStatus,
                                   })
                                 }
-                                className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] px-2.5 py-1.5 font-mono text-[11px] uppercase text-[#111110] focus:border-[#111110] focus:outline-none disabled:opacity-50"
+                                className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] uppercase text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none disabled:opacity-50"
                               >
                                 {STATUS_OPTIONS.map((opt) => (
                                   <option key={opt} value={opt}>
@@ -583,7 +586,7 @@ export function AdminPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                      <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                         <th className="py-2.5 pr-4 font-semibold">User</th>
                         <th className="py-2.5 pr-4 font-semibold">Role</th>
                         <th className="py-2.5 pr-4 font-semibold">Mode</th>
@@ -595,14 +598,14 @@ export function AdminPage() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DAD6CC]">
+                    <tbody className="divide-y divide-[var(--border-hairline)]">
                       {users.map((u) => (
-                        <tr key={u.id} className="hover:bg-[#EFECE5]/60">
+                        <tr key={u.id} className="hover:bg-[var(--bg-rail)]/60">
                           <td className="py-3 pr-4">
-                            <div className="font-semibold text-[#111110]">
+                            <div className="font-semibold text-[var(--text-primary)]">
                               {u.display_name || "—"}
                             </div>
-                            <div className="font-mono text-[11px] text-[#5C5A54]">
+                            <div className="font-mono text-[11px] text-[var(--text-secondary)]">
                               {u.email ?? u.id}
                             </div>
                           </td>
@@ -613,17 +616,17 @@ export function AdminPage() {
                               {u.role}
                             </Badge>
                           </td>
-                          <td className="py-3 pr-4 font-mono text-[11px] uppercase text-[#5C5A54]">
+                          <td className="py-3 pr-4 font-mono text-[11px] uppercase text-[var(--text-secondary)]">
                             {u.selected_mode ?? "—"}
                           </td>
                           <td className="py-3 pr-4 font-mono text-[11px] uppercase">
                             {u.onboarding_completed ? (
-                              <span className="text-[#2D5A43]">Completed</span>
+                              <span className="text-[var(--accent-sage)]">Completed</span>
                             ) : (
-                              <span className="text-[#8A847A]">Pending</span>
+                              <span className="text-[var(--text-muted)]">Pending</span>
                             )}
                           </td>
-                          <td className="py-3 text-right font-mono text-[11px] text-[#5C5A54]">
+                          <td className="py-3 text-right font-mono text-[11px] text-[var(--text-secondary)]">
                             {new Date(u.created_at).toLocaleDateString()}
                           </td>
                         </tr>
@@ -637,13 +640,13 @@ export function AdminPage() {
               {activeTab === "audit" && (
                 <div className="overflow-x-auto">
                   {auditLogs.length === 0 ? (
-                    <p className="py-8 text-center font-mono text-xs uppercase tracking-[0.06em] text-[#8A847A]">
+                    <p className="py-8 text-center font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
                       No administrative audit events recorded yet.
                     </p>
                   ) : (
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-[#DAD6CC] font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
+                        <tr className="border-b border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                           <th className="py-2.5 pr-4 font-semibold">Action</th>
                           <th className="py-2.5 pr-4 font-semibold">Target</th>
                           <th className="py-2.5 pr-4 font-semibold">Summary</th>
@@ -652,22 +655,22 @@ export function AdminPage() {
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DAD6CC]">
+                      <tbody className="divide-y divide-[var(--border-hairline)]">
                         {auditLogs.map((log) => (
-                          <tr key={log.id} className="hover:bg-[#EFECE5]/60">
-                            <td className="py-3 pr-4 font-mono text-[11px] font-semibold text-[#111110]">
+                          <tr key={log.id} className="hover:bg-[var(--bg-rail)]/60">
+                            <td className="py-3 pr-4 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
                               {log.action}
                             </td>
-                            <td className="py-3 pr-4 text-[#5C5A54]">
+                            <td className="py-3 pr-4 text-[var(--text-secondary)]">
                               {log.target_type ? `${log.target_type}: ` : ""}
-                              <span className="font-mono text-[11px] text-[#111110]">
+                              <span className="font-mono text-[11px] text-[var(--text-primary)]">
                                 {log.target_id ?? "—"}
                               </span>
                             </td>
-                            <td className="py-3 pr-4 font-mono text-[11px] text-[#5C5A54]">
+                            <td className="py-3 pr-4 font-mono text-[11px] text-[var(--text-secondary)]">
                               {JSON.stringify(log.metadata)}
                             </td>
-                            <td className="py-3 text-right font-mono text-[11px] text-[#5C5A54]">
+                            <td className="py-3 text-right font-mono text-[11px] text-[var(--text-secondary)]">
                               {new Date(log.created_at).toLocaleString()}
                             </td>
                           </tr>

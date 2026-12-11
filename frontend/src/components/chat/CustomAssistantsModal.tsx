@@ -122,7 +122,7 @@ export function CustomAssistantsModal({
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3 text-xs text-[#A63A2B]"
+          className="mb-4 flex items-start gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3 text-xs text-[var(--accent-error)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
@@ -132,7 +132,7 @@ export function CustomAssistantsModal({
       {showForm && (
         <form
           onSubmit={(e) => void handleSubmit(e)}
-          className="mb-4 space-y-3 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] p-4"
+          className="mb-4 space-y-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] p-4"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <Input
@@ -197,11 +197,11 @@ export function CustomAssistantsModal({
 
       <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
         {loading ? (
-          <div className="py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[#8A847A]">
+          <div className="py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
             Loading custom assistants...
           </div>
         ) : assistants.length === 0 ? (
-          <div className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[#8A847A]">
+          <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
             No custom assistants yet. Create one to customize system
             instructions.
           </div>
@@ -213,14 +213,14 @@ export function CustomAssistantsModal({
                 key={assistant.id}
                 className={`rounded-[2px] border p-3.5 transition-colors duration-150 ${
                   isActive
-                    ? "border-[#111110] bg-[#EFECE5]"
-                    : "border-[#DAD6CC] bg-[#F5F3EE]"
+                    ? "border-[var(--text-primary)] bg-[var(--bg-rail)]"
+                    : "border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-semibold text-[#111110]">
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                         {assistant.name}
                       </h3>
                       {assistant.default_model_id && (
@@ -236,11 +236,11 @@ export function CustomAssistantsModal({
                       )}
                     </div>
                     {assistant.description && (
-                      <p className="mt-1 text-xs text-[#5C5A54]">
+                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
                         {assistant.description}
                       </p>
                     )}
-                    <p className="mt-1.5 line-clamp-2 whitespace-pre-wrap font-mono text-[11px] text-[#8A847A]">
+                    <p className="mt-1.5 line-clamp-2 whitespace-pre-wrap font-mono text-[11px] text-[var(--text-muted)]">
                       {assistant.system_prompt}
                     </p>
                   </div>
@@ -261,7 +261,7 @@ export function CustomAssistantsModal({
                       onClick={() => openEdit(assistant)}
                       title="Edit assistant"
                       aria-label={`Edit ${assistant.name}`}
-                      className="rounded-[2px] border border-transparent p-1.5 text-[#5C5A54] transition-colors duration-150 hover:border-[#DAD6CC] hover:bg-[#EFECE5] hover:text-[#111110]"
+                      className="rounded-[2px] border border-transparent p-1.5 text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-rail)] hover:text-[var(--text-primary)]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -270,7 +270,7 @@ export function CustomAssistantsModal({
                       onClick={() => void onDeleteAssistant(assistant.id)}
                       title="Delete assistant"
                       aria-label={`Delete ${assistant.name}`}
-                      className="rounded-[2px] border border-transparent p-1.5 text-[#5C5A54] transition-colors duration-150 hover:border-[#A63A2B]/40 hover:bg-[#A63A2B]/10 hover:text-[#A63A2B]"
+                      className="rounded-[2px] border border-transparent p-1.5 text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--accent-error)]/40 hover:bg-[var(--accent-error)]/10 hover:text-[var(--accent-error)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

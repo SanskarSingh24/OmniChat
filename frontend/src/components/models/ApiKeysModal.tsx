@@ -209,32 +209,32 @@ export function ApiKeysModal({
     >
       {step === "intro" ? (
         <div className="space-y-5">
-          <div className="rounded-[2px] border border-[#111110] bg-[#EFECE5] p-4">
-            <p className="font-serif text-lg text-[#111110]">
+          <div className="rounded-[2px] border border-[var(--text-primary)] bg-[var(--bg-rail)] p-4">
+            <p className="font-serif text-lg text-[var(--text-primary)]">
               OmniChat already works out of the box
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#5C5A54]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
               You don&apos;t need an API key to chat. Turn on Power Mode only if
               you want higher limits, faster speeds, or extra AI models using
               your own free account.
             </p>
           </div>
 
-          <ul className="space-y-2.5 text-xs text-[#5C5A54]">
-            <li className="flex items-start gap-2.5 rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+          <ul className="space-y-2.5 text-xs text-[var(--text-secondary)]">
+            <li className="flex items-start gap-2.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
               <span>
-                <strong className="text-[#111110]">
+                <strong className="text-[var(--text-primary)]">
                   Built-in free AI is already active:
                 </strong>{" "}
                 Chat right away with shared platform models or your own local
                 Ollama models—no setup required.
               </span>
             </li>
-            <li className="flex items-start gap-2.5 rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3">
-              <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#111110]" />
+            <li className="flex items-start gap-2.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+              <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
               <span>
-                <strong className="text-[#111110]">
+                <strong className="text-[var(--text-primary)]">
                   Higher limits &amp; more models:
                 </strong>{" "}
                 Adding a free key from Groq, Google Gemini, OpenRouter, Mistral
@@ -242,10 +242,10 @@ export function ApiKeysModal({
                 and unlock more models.
               </span>
             </li>
-            <li className="flex items-start gap-2.5 rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+            <li className="flex items-start gap-2.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
               <span>
-                <strong className="text-[#111110]">
+                <strong className="text-[var(--text-primary)]">
                   Encrypted &amp; private:
                 </strong>{" "}
                 Keys are encrypted with AES-256-GCM on the server, never
@@ -255,47 +255,47 @@ export function ApiKeysModal({
           </ul>
 
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A847A]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
               How it works in 3 simple steps
             </p>
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3.5">
-                <span className="font-mono text-[11px] font-semibold text-[#8A847A]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   01
                 </span>
-                <p className="mt-1.5 text-xs font-semibold text-[#111110]">
+                <p className="mt-1.5 text-xs font-semibold text-[var(--text-primary)]">
                   Create a free account
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#5C5A54]">
+                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
                   Pick Groq, Google AI Studio, OpenRouter, or Mistral.
                 </p>
               </div>
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3.5">
-                <span className="font-mono text-[11px] font-semibold text-[#8A847A]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   02
                 </span>
-                <p className="mt-1.5 text-xs font-semibold text-[#111110]">
+                <p className="mt-1.5 text-xs font-semibold text-[var(--text-primary)]">
                   Copy your API key
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#5C5A54]">
+                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
                   Generate a secret key on their free tier.
                 </p>
               </div>
-              <div className="corner-brackets rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3.5">
-                <span className="font-mono text-[11px] font-semibold text-[#8A847A]">
+              <div className="corner-brackets rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   03
                 </span>
-                <p className="mt-1.5 text-xs font-semibold text-[#111110]">
+                <p className="mt-1.5 text-xs font-semibold text-[var(--text-primary)]">
                   Paste &amp; Save here
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#5C5A54]">
+                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
                   Your extra models unlock automatically.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-[#DAD6CC] pt-4 sm:flex-row sm:items-center sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center sm:justify-end">
             <Button variant="secondary" onClick={onClose}>
               Maybe Later
             </Button>
@@ -311,7 +311,7 @@ export function ApiKeysModal({
         </div>
       ) : (
         <>
-          <div className="flex items-start gap-2.5 rounded-[2px] border border-[#2D5A43]/35 bg-[#2D5A43]/10 p-3 text-xs text-[#2D5A43]">
+          <div className="flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-sage)]/35 bg-[var(--accent-sage)]/10 p-3 text-xs text-[var(--accent-sage)]">
             <Lock className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Keys are encrypted with <strong>AES-256-GCM</strong> on the
@@ -322,7 +322,7 @@ export function ApiKeysModal({
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-start gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3 text-xs text-[#A63A2B]"
+              className="mt-4 flex items-start gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3 text-xs text-[var(--accent-error)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -330,7 +330,7 @@ export function ApiKeysModal({
           )}
 
           {successMsg && (
-            <div className="mt-4 flex items-start gap-2 rounded-[2px] border border-[#2D5A43]/40 bg-[#2D5A43]/10 p-3 text-xs text-[#2D5A43]">
+            <div className="mt-4 flex items-start gap-2 rounded-[2px] border border-[var(--accent-sage)]/40 bg-[var(--accent-sage)]/10 p-3 text-xs text-[var(--accent-sage)]">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{successMsg}</span>
             </div>
@@ -357,10 +357,10 @@ export function ApiKeysModal({
               return (
                 <div
                   key={item.id}
-                  className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-4"
+                  className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.05em] text-[#111110]">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.05em] text-[var(--text-primary)]">
                       {item.label}
                     </span>
                     <Badge variant={badgeVariant}>{badgeText}</Badge>
@@ -405,7 +405,7 @@ export function ApiKeysModal({
                           disabled={isBusy}
                           title={`Remove ${item.label} key`}
                           aria-label={`Remove ${item.label} key`}
-                          className="px-2.5 text-[#A63A2B] hover:border-[#A63A2B] hover:bg-[#A63A2B]/10"
+                          className="px-2.5 text-[var(--accent-error)] hover:border-[var(--accent-error)] hover:bg-[var(--accent-error)]/10"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -418,24 +418,24 @@ export function ApiKeysModal({
           </div>
 
           {/* Collapsible free API key quick links */}
-          <div className="mt-4 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5]">
+          <div className="mt-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)]">
             <button
               type="button"
               onClick={() => setShowQuickLinks((prev) => !prev)}
-              className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#111110]"
+              className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--text-primary)]"
               aria-expanded={showQuickLinks}
             >
               <span>Need a free key? Quick links</span>
               {showQuickLinks ? (
-                <ChevronUp className="h-4 w-4 text-[#5C5A54]" />
+                <ChevronUp className="h-4 w-4 text-[var(--text-secondary)]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-[#5C5A54]" />
+                <ChevronDown className="h-4 w-4 text-[var(--text-secondary)]" />
               )}
             </button>
 
             {showQuickLinks && (
-              <div className="space-y-2.5 border-t border-[#DAD6CC] px-4 py-3 text-xs">
-                <p className="text-[11px] text-[#5C5A54]">
+              <div className="space-y-2.5 border-t border-[var(--border-hairline)] px-4 py-3 text-xs">
+                <p className="text-[11px] text-[var(--text-secondary)]">
                   Sign in to any provider below, create a free API key, and
                   paste it into the matching field above:
                 </p>
@@ -477,15 +477,15 @@ export function ApiKeysModal({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-3 py-2 text-[#111110] transition-colors duration-150 hover:border-[#111110]"
+                      className="flex items-center justify-between gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--text-primary)]"
                     >
                       <div>
                         <div className="text-xs font-semibold">{link.name}</div>
-                        <div className="font-mono text-[10px] text-[#5C5A54]">
+                        <div className="font-mono text-[10px] text-[var(--text-secondary)]">
                           {link.host}
                         </div>
                       </div>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#5C5A54]" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
                     </a>
                   ))}
                 </div>
@@ -495,14 +495,14 @@ export function ApiKeysModal({
 
           {/* Local Ollama Configuration */}
           {enableLocalSection && (
-            <div className="mt-5 rounded-[2px] border border-[#111110] bg-[#EFECE5] p-4">
+            <div className="mt-5 rounded-[2px] border border-[var(--text-primary)] bg-[var(--bg-rail)] p-4">
               <div className="flex items-center gap-2">
-                <Cpu className="h-4 w-4 text-[#111110]" />
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#111110]">
+                <Cpu className="h-4 w-4 text-[var(--text-primary)]" />
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]">
                   Local Ollama Runtime
                 </h3>
               </div>
-              <p className="mt-1 text-xs text-[#5C5A54]">
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Requests go directly from your browser to your local Ollama
                 server.
               </p>
@@ -532,16 +532,18 @@ export function ApiKeysModal({
               {ollamaStatus && (
                 <p
                   className={`mt-2.5 font-mono text-[11px] ${
-                    ollamaStatus.ok ? "text-[#2D5A43]" : "text-[#A63A2B]"
+                    ollamaStatus.ok
+                      ? "text-[var(--accent-sage)]"
+                      : "text-[var(--accent-error)]"
                   }`}
                 >
                   {ollamaStatus.message}
                 </p>
               )}
 
-              <p className="mt-3 text-[11px] leading-relaxed text-[#5C5A54]">
+              <p className="mt-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                 Windows PowerShell CORS tip:{" "}
-                <code className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-1.5 py-0.5 font-mono text-[#111110]">
+                <code className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[var(--text-primary)]">
                   setx OLLAMA_ORIGINS &quot;http://localhost:5173,https://*&quot;
                 </code>{" "}
                 then restart Ollama.

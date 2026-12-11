@@ -27,15 +27,15 @@ export function GettingStartedGuide({
   continueLabel = "Continue",
 }: GettingStartedGuideProps) {
   return (
-    <div className="space-y-6 text-[#111110]">
-      <div className="border-b border-[#DAD6CC] pb-4 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A847A]">
+    <div className="space-y-6 text-[var(--text-primary)]">
+      <div className="border-b border-[var(--border-hairline)] pb-4 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
           Reference Manual · 01
         </p>
-        <h2 className="mt-1 font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[#111110] sm:text-4xl">
+        <h2 className="mt-1 font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
           How OmniChat AI Modes Work
         </h2>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#5C5A54]">
+        <p className="mx-auto mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
           Choose whether to run AI models on your computer or use cloud AI—both
           appear inside one simple model selector.
         </p>
@@ -43,27 +43,27 @@ export function GettingStartedGuide({
 
       <div className="grid gap-5 md:grid-cols-2">
         {/* Local AI */}
-        <div className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-5">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DAD6CC] pb-3.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] text-[#111110]">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+            <div className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] text-[var(--text-primary)]">
               <Cpu className="h-4 w-4" />
             </div>
             <Badge variant="neutral">Local + Cloud Unlocked</Badge>
           </div>
 
-          <h3 className="mt-4 font-serif text-2xl leading-[1.1] text-[#111110]">
+          <h3 className="mt-4 font-serif text-2xl leading-[1.1] text-[var(--text-primary)]">
             Local AI (Ollama + Cloud)
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5C5A54]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
             Runs open-weight models directly on your machine via Ollama while
             keeping cloud models accessible in the same dropdown.
           </p>
 
-          <dl className="mt-4 space-y-3 text-xs text-[#5C5A54]">
+          <dl className="mt-4 space-y-3 text-xs text-[var(--text-secondary)]">
             <div className="flex items-start gap-2.5">
-              <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[#111110]" />
+              <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Hardware
                 </dt>
                 <dd className="mt-0.5">
@@ -73,9 +73,9 @@ export function GettingStartedGuide({
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-[#111110]" />
+              <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Offline Capability
                 </dt>
                 <dd className="mt-0.5">
@@ -85,14 +85,14 @@ export function GettingStartedGuide({
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Privacy
                 </dt>
                 <dd className="mt-0.5">
                   Your browser connects directly to{" "}
-                  <code className="rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1 py-0.5 font-mono text-[11px] text-[#111110]">
+                  <code className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
                     localhost:11434
                   </code>{" "}
                   and never falls back to the cloud without telling you.
@@ -103,27 +103,27 @@ export function GettingStartedGuide({
         </div>
 
         {/* Instant AI */}
-        <div className="corner-brackets rounded-[2px] border border-[#111110] bg-[#EFECE5] p-5">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DAD6CC] pb-3.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#111110] bg-[#111110] text-[#FAF9F5]">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+            <div className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
               <Cloud className="h-4 w-4" />
             </div>
             <Badge variant="success">Recommended for Beginners</Badge>
           </div>
 
-          <h3 className="mt-4 font-serif text-2xl leading-[1.1] text-[#111110]">
+          <h3 className="mt-4 font-serif text-2xl leading-[1.1] text-[var(--text-primary)]">
             Instant AI (Cloud-Only)
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5C5A54]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
             Ready in seconds with zero downloads. Stream responses from free
             cloud models or your own AES-GCM encrypted API keys.
           </p>
 
-          <dl className="mt-4 space-y-3 text-xs text-[#5C5A54]">
+          <dl className="mt-4 space-y-3 text-xs text-[var(--text-secondary)]">
             <div className="flex items-start gap-2.5">
-              <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[#111110]" />
+              <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Hardware
                 </dt>
                 <dd className="mt-0.5">
@@ -133,9 +133,9 @@ export function GettingStartedGuide({
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Availability
                 </dt>
                 <dd className="mt-0.5">
@@ -145,9 +145,9 @@ export function GettingStartedGuide({
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
               <div>
-                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#111110]">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)]">
                   Privacy &amp; Security
                 </dt>
                 <dd className="mt-0.5">
@@ -162,17 +162,17 @@ export function GettingStartedGuide({
       </div>
 
       {/* Power Mode (Optional) — Step-by-Step Guide */}
-      <div className="rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DAD6CC] pb-3.5">
+      <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#111110] bg-[#111110] text-[#FAF9F5]">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
               <Zap className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="font-serif text-xl leading-[1.1] text-[#111110]">
+              <h3 className="font-serif text-xl leading-[1.1] text-[var(--text-primary)]">
                 Power Mode (Optional) &mdash; Step-by-Step Guide
               </h3>
-              <p className="text-xs text-[#5C5A54]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Already works out of the box—add your own free key only if you
                 want higher limits or extra models.
               </p>
@@ -181,19 +181,19 @@ export function GettingStartedGuide({
           <Badge variant="paper">Optional Upgrade</Badge>
         </div>
 
-        <ol className="mt-4 space-y-2.5 text-xs text-[#5C5A54]">
+        <ol className="mt-4 space-y-2.5 text-xs text-[var(--text-secondary)]">
           <li className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] font-mono text-[10px] font-semibold text-[#111110]">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-primary)]">
               01
             </span>
             <span>
-              <strong className="text-[#111110]">Pick a free AI provider:</strong>{" "}
+              <strong className="text-[var(--text-primary)]">Pick a free AI provider:</strong>{" "}
               create a free account at{" "}
               <a
                 href="https://console.groq.com/keys"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 Groq (console.groq.com)
                 <ExternalLink className="h-3 w-3" />
@@ -203,7 +203,7 @@ export function GettingStartedGuide({
                 href="https://aistudio.google.com/apikey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 Google AI Studio (aistudio.google.com)
                 <ExternalLink className="h-3 w-3" />
@@ -213,7 +213,7 @@ export function GettingStartedGuide({
                 href="https://openrouter.ai/keys"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 OpenRouter (openrouter.ai/keys)
                 <ExternalLink className="h-3 w-3" />
@@ -223,7 +223,7 @@ export function GettingStartedGuide({
                 href="https://console.mistral.ai/api-keys"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 Mistral AI (console.mistral.ai)
                 <ExternalLink className="h-3 w-3" />
@@ -233,7 +233,7 @@ export function GettingStartedGuide({
                 href="https://build.nvidia.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 NVIDIA NIM (build.nvidia.com)
                 <ExternalLink className="h-3 w-3" />
@@ -243,7 +243,7 @@ export function GettingStartedGuide({
                 href="https://dashboard.cohere.com/api-keys"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 hover:decoration-[#111110]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 hover:decoration-[var(--text-primary)]"
               >
                 Cohere (dashboard.cohere.com)
                 <ExternalLink className="h-3 w-3" />
@@ -252,11 +252,11 @@ export function GettingStartedGuide({
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] font-mono text-[10px] font-semibold text-[#111110]">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-primary)]">
               02
             </span>
             <span>
-              <strong className="text-[#111110]">
+              <strong className="text-[var(--text-primary)]">
                 Create &amp; copy an API key:
               </strong>{" "}
               click &ldquo;Create API Key&rdquo; in your chosen dashboard and
@@ -264,35 +264,35 @@ export function GettingStartedGuide({
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] font-mono text-[10px] font-semibold text-[#111110]">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-primary)]">
               03
             </span>
             <span>
-              <strong className="text-[#111110]">
+              <strong className="text-[var(--text-primary)]">
                 Open Power Mode in OmniChat:
               </strong>{" "}
-              click <strong className="text-[#111110]">Power Mode</strong> at
+              click <strong className="text-[var(--text-primary)]">Power Mode</strong> at
               the bottom of the left sidebar, then click{" "}
-              <strong className="text-[#111110]">Proceed to Power Mode</strong>.
+              <strong className="text-[var(--text-primary)]">Proceed to Power Mode</strong>.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] font-mono text-[10px] font-semibold text-[#111110]">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-primary)]">
               04
             </span>
             <span>
-              <strong className="text-[#111110]">Paste &amp; Save:</strong>{" "}
+              <strong className="text-[var(--text-primary)]">Paste &amp; Save:</strong>{" "}
               paste your key into the matching provider box and click{" "}
-              <strong className="text-[#111110]">Save</strong>. Your key is
+              <strong className="text-[var(--text-primary)]">Save</strong>. Your key is
               encrypted with AES-256-GCM on the server.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] font-mono text-[10px] font-semibold text-[#111110]">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-primary)]">
               05
             </span>
             <span>
-              <strong className="text-[#111110]">Start chatting:</strong> your
+              <strong className="text-[var(--text-primary)]">Start chatting:</strong> your
               newly unlocked models and higher limits work automatically inside
               the same model selector.
             </span>
@@ -300,13 +300,13 @@ export function GettingStartedGuide({
         </ol>
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-[#DAD6CC] pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#5C5A54] select-none">
+      <div className="flex flex-col gap-4 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[var(--text-secondary)] select-none">
           <input
             type="checkbox"
             checked={hideGuide}
             onChange={(e) => onToggleHideGuide(e.target.checked)}
-            className="h-4 w-4 rounded-[2px] border-[#DAD6CC] accent-[#111110]"
+            className="h-4 w-4 rounded-[2px] border-[var(--border-hairline)] accent-[var(--btn-primary-bg)]"
           />
           <span>Don&apos;t show this guide again</span>
         </label>

@@ -31,11 +31,20 @@ class UserService:
         )
 
     async def get_profile(self, user: AuthenticatedUser) -> UserProfileResponse:
-        """Retrieve the authenticated user's profile."""
+        """Retrieve the authenticated user's profile with OAuth metadata fallbacks."""
         row = await self._repo.get_profile(user.id, user.access_token)
         if not row:
             raise self._not_found()
-        return UserProfileResponse.model_validate(row)
+
+        enriched = dict(row)
+        if not enriched.get("email") and user.email:
+            enriched["email"] = user.email
+        if not enriched.get("display_name") and user.display_name:
+            enriched["display_name"] = user.display_name
+        if not enriched.get("avatar_url") and user.avatar_url:
+            enriched["avatar_url"] = user.avatar_url
+
+        return UserProfileResponse.model_validate(enriched)
 
     async def update_profile(
         self,

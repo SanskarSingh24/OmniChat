@@ -89,7 +89,13 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
       ? user.user_metadata.display_name
       : typeof user?.user_metadata?.full_name === "string"
         ? user.user_metadata.full_name
-        : null;
+        : typeof user?.user_metadata?.name === "string"
+          ? user.user_metadata.name
+          : typeof user?.user_metadata?.user_name === "string"
+            ? user.user_metadata.user_name
+            : typeof user?.user_metadata?.preferred_username === "string"
+              ? user.user_metadata.preferred_username
+              : null;
 
   const displayName =
     (profile?.display_name || "").trim() ||
@@ -129,18 +135,18 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
         aria-label="Account menu"
         className={`inline-flex items-center gap-2 rounded-[2px] border px-2 py-1 text-left transition-colors duration-150 ${
           open
-            ? "border-[#111110] bg-[#E6E1D6] text-[#111110]"
-            : "border-[#DAD6CC] bg-[#FAF9F5] text-[#111110] hover:border-[#111110] hover:bg-[#E6E1D6]"
+            ? "border-[var(--text-primary)] bg-[var(--bg-hover)] text-[var(--text-primary)]"
+            : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
         }`}
       >
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#111110] font-mono text-[10px] font-semibold tracking-[0.04em] text-[#FAF9F5]">
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[var(--btn-primary-bg)] font-mono text-[10px] font-semibold tracking-[0.04em] text-[var(--btn-primary-text)]">
           {initials}
         </span>
-        <span className="hidden max-w-[130px] truncate text-xs font-medium text-[#111110] sm:inline">
+        <span className="hidden max-w-[130px] truncate text-xs font-medium text-[var(--text-primary)] sm:inline">
           {profile?.display_name?.trim() || formatShortEmail(email)}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-[#5C5A54] transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -149,54 +155,54 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
       {open && (
         <div
           role="menu"
-          className="animate-popover-bottom origin-top-right absolute right-0 z-40 mt-1.5 w-72 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] shadow-[0_1px_3px_rgba(17,17,16,0.05)]"
+          className="animate-popover-bottom origin-top-right absolute right-0 z-40 mt-1.5 w-72 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-float)]"
         >
           {/* User Identity Summary */}
-          <div className="border-b border-[#DAD6CC] px-3.5 py-3">
+          <div className="border-b border-[var(--border-hairline)] px-3.5 py-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[#111110] font-mono text-xs font-semibold tracking-[0.04em] text-[#FAF9F5]">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[var(--btn-primary-bg)] font-mono text-xs font-semibold tracking-[0.04em] text-[var(--btn-primary-text)]">
                   {initials}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[#111110]">
+                  <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                     {displayName}
                   </p>
                   {email && (
-                    <p className="truncate font-mono text-[11px] text-[#5C5A54]">
+                    <p className="truncate font-mono text-[11px] text-[var(--text-secondary)]">
                       {email}
                     </p>
                   )}
                 </div>
               </div>
-              <span className="shrink-0 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#111110]">
+              <span className="shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]">
                 {roleLabel}
               </span>
             </div>
 
             {/* Real Registration & Workspace Metadata */}
-            <dl className="mt-3 space-y-1.5 border-t border-[#DAD6CC]/70 pt-2.5 font-mono text-[10px]">
+            <dl className="mt-3 space-y-1.5 border-t border-[var(--border-hairline)]/70 pt-2.5 font-mono text-[10px]">
               <div className="flex items-center justify-between gap-2">
-                <dt className="uppercase tracking-[0.06em] text-[#8A847A]">
+                <dt className="uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   Workspace Mode
                 </dt>
-                <dd className="text-[#111110]">{modeLabel}</dd>
+                <dd className="text-[var(--text-primary)]">{modeLabel}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="uppercase tracking-[0.06em] text-[#8A847A]">
+                <dt className="uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   Privacy
                 </dt>
-                <dd className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#EAF0EC] px-1.5 py-0.5 font-medium text-[#2D5A43]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2D5A43]" />
+                <dd className="inline-flex items-center gap-1.5 rounded-[2px] bg-[var(--accent-sage-tint)] px-1.5 py-0.5 font-medium text-[var(--accent-sage)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)]" />
                   {privacyLabel}
                 </dd>
               </div>
               {memberSince && (
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="uppercase tracking-[0.06em] text-[#8A847A]">
+                  <dt className="uppercase tracking-[0.06em] text-[var(--text-muted)]">
                     Member Since
                   </dt>
-                  <dd className="text-[#5C5A54]">{memberSince}</dd>
+                  <dd className="text-[var(--text-secondary)]">{memberSince}</dd>
                 </div>
               )}
             </dl>
@@ -212,9 +218,9 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
                   setOpen(false);
                   onOpenSettings();
                 }}
-                className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[#111110] transition-colors hover:bg-[#E6E1D6]"
+                className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]"
               >
-                <Settings className="h-3.5 w-3.5 text-[#5C5A54]" />
+                <Settings className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                 <span>Workspace Settings</span>
               </button>
             )}
@@ -226,9 +232,9 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
                 setOpen(false);
                 navigate("/dashboard");
               }}
-              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[#111110] transition-colors hover:bg-[#E6E1D6]"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]"
             >
-              <BarChart3 className="h-3.5 w-3.5 text-[#5C5A54]" />
+              <BarChart3 className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
               <span>Analytics</span>
             </button>
 
@@ -240,21 +246,21 @@ export const UserAccountMenu: React.FC<UserAccountMenuProps> = ({
                   setOpen(false);
                   navigate("/admin");
                 }}
-                className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[#111110] transition-colors hover:bg-[#E6E1D6]"
+                className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]"
               >
-                <Shield className="h-3.5 w-3.5 text-[#5C5A54]" />
+                <Shield className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                 <span>Admin Panel</span>
               </button>
             )}
           </div>
 
           {/* Sign Out */}
-          <div className="border-t border-[#DAD6CC] py-1">
+          <div className="border-t border-[var(--border-hairline)] py-1">
             <button
               type="button"
               role="menuitem"
               onClick={() => void handleSignOut()}
-              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#A63A2B] transition-colors hover:bg-[#E6E1D6]"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--accent-error)] transition-colors hover:bg-[var(--bg-hover)]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>

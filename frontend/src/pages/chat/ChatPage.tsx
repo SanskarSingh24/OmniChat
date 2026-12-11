@@ -30,6 +30,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { CitationSources } from "@/components/chat/CitationSources";
 import { CustomAssistantsModal } from "@/components/chat/CustomAssistantsModal";
 import { DocumentAttachModal } from "@/components/chat/DocumentAttachModal";
@@ -50,7 +51,7 @@ import {
 } from "@/components/models/UnifiedModelSelector";
 import { SettingsModal } from "@/components/settings/SettingsModal";
 import { Badge } from "@/components/ui/Badge";
-import { BrandMark } from "@/components/ui/BrandMark";
+import { OmniChatLogo } from "@/components/OmniChatLogo";
 import { Modal } from "@/components/ui/Modal";
 import { UploadStageProgress } from "@/components/ui/UploadStageProgress";
 import { VoiceWaveform } from "@/components/ui/VoiceWaveform";
@@ -892,7 +893,7 @@ export function ChatPage() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-[#F5F3EE] text-[#111110]">
+    <div className="flex h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Body: Sidebar + Main Chat Column */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <WorkspaceSidebar
@@ -928,9 +929,9 @@ export function ChatPage() {
           localOnlyNotice={isLocalOnlyPrivacy}
         />
 
-        <div className="flex min-w-0 flex-1 flex-col bg-[#F5F3EE]">
+        <div className="flex min-w-0 flex-1 flex-col bg-[var(--bg-canvas)]">
           {/* Clean 3-Zone Top Workspace Header */}
-          <header className="sticky top-0 z-30 h-14 shrink-0 border-b border-[#DAD6CC] bg-[#F5F3EE]">
+          <header className="sticky top-0 z-30 h-14 shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
             <div className="flex h-full items-center justify-between gap-2 px-3 sm:px-6">
               {/* Left: Shown when sidebar is collapsed (or mobile drawer closed) */}
               <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
@@ -940,7 +941,7 @@ export function ChatPage() {
                   }`}
                 >
                   <Link to="/" aria-label="OmniChat Home" className="shrink-0">
-                    <BrandMark size="sm" />
+                    <OmniChatLogo size="sm" />
                   </Link>
 
                   <button
@@ -948,7 +949,7 @@ export function ChatPage() {
                     onClick={() => setSidebarOpen(true)}
                     title="Open sidebar"
                     aria-label="Open sidebar"
-                    className="inline-flex shrink-0 items-center justify-center rounded-[2px] p-1.5 text-[#5C5A54] transition-colors hover:bg-[#E6E1D6] hover:text-[#111110]"
+                    className="inline-flex shrink-0 items-center justify-center rounded-[2px] p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                   >
                     <PanelLeft className="h-4 w-4" />
                   </button>
@@ -965,8 +966,10 @@ export function ChatPage() {
               {/* Center: Clean borderless destination tabs */}
               <WorkspaceNavTabs />
 
-              {/* Right: Compact Workspace Dropdown + User Account Dashboard */}
+              {/* Right: Theme Toggle + Compact Workspace Dropdown + User Account Dashboard */}
               <div className="flex shrink-0 items-center gap-2">
+                <ThemeToggle iconOnly className="h-8 w-8" />
+
                 <WorkspaceDropdown
                   isAdmin={profile?.role === "admin"}
                   onOpenPrompts={() => setPromptsOpen(true)}
@@ -986,12 +989,12 @@ export function ChatPage() {
           {enableLocalModels &&
             selectedModel?.access_mode === "local" &&
             ollamaError && (
-              <div className="border-b border-[#A63A2B]/30 bg-[#A63A2B]/10 px-4 py-2 text-center font-mono text-[11px] text-[#A63A2B]">
+              <div className="border-b border-[var(--accent-error)]/30 bg-[var(--accent-error)]/10 px-4 py-2 text-center font-mono text-[11px] text-[var(--accent-error)]">
                 <span>{ollamaError} </span>
                 <button
                   type="button"
                   onClick={() => setApiKeysOpen(true)}
-                  className="font-semibold underline underline-offset-2 hover:text-[#111110]"
+                  className="font-semibold underline underline-offset-2 hover:text-[var(--text-primary)]"
                 >
                   Configure Ollama URL
                 </button>
@@ -1002,16 +1005,16 @@ export function ChatPage() {
           <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
             <div className="mx-auto flex max-w-3xl flex-col gap-6">
               {loadingMessages ? (
-                <div className="py-12 text-center font-mono text-xs uppercase tracking-[0.06em] text-[#8A847A]">
+                <div className="py-12 text-center font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   Loading conversation...
                 </div>
               ) : messages.length === 0 ? (
                 <div className="mx-auto w-full max-w-2xl py-6 sm:py-10">
                   <div className="text-center">
-                    <h1 className="font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[#111110] sm:text-4xl">
+                    <h1 className="font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
                       Where should we start?
                     </h1>
-                    <p className="mt-2 text-sm text-[#5C5A54]">
+                    <p className="mt-2 text-sm text-[var(--text-secondary)]">
                       {selectedModel
                         ? `Ready with ${selectedModel.display_name} · ${
                             enableLocalModels ? "Local + Cloud" : "Cloud Mode"
@@ -1051,15 +1054,15 @@ export function ChatPage() {
                           setInput(starter.prompt);
                           textareaRef.current?.focus();
                         }}
-                        className="group flex flex-col justify-between rounded-[2px] border border-[#DAD6CC] border-t-2 border-t-[#DAD6CC] bg-[#FAF9F5] p-4 text-left transition-[background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] hover:border-t-[#B84A32] hover:bg-[#E6E1D6] active:translate-y-0 focus-visible:border-t-[#B84A32] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
+                        className="group flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] border-t-2 border-t-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-left transition-[background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] hover:border-t-[var(--accent-terracotta)] hover:bg-[var(--bg-hover)] active:translate-y-0 focus-visible:border-t-[var(--accent-terracotta)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)]"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#111110]">
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]">
                             {starter.title}
                           </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#8A847A] transition-[color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#B84A32]" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)] transition-[color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[var(--accent-terracotta)]" />
                         </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#5C5A54]">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                           {starter.prompt}
                         </p>
                       </button>
@@ -1068,23 +1071,23 @@ export function ChatPage() {
 
                   {/* Continue Recent (Real Persisted Conversations Only) */}
                   {!isLocalOnlyPrivacy && conversations.length > 0 && (
-                    <div className="mt-8 border-t border-[#DAD6CC] pt-5">
-                      <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A847A]">
+                    <div className="mt-8 border-t border-[var(--border-hairline)] pt-5">
+                      <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                         Continue recent
                       </p>
-                      <div className="divide-y divide-[#DAD6CC] rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5]">
+                      <div className="divide-y divide-[var(--border-hairline)] rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
                         {conversations.slice(0, 3).map((conv) => (
                           <button
                             key={conv.id}
                             type="button"
                             onClick={() => void handleSelectConversation(conv)}
-                            className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors duration-150 hover:bg-[#E6E1D6]"
+                            className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                           >
-                            <span className="flex min-w-0 items-center gap-2 font-medium text-[#111110]">
-                              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[#5C5A54]" />
+                            <span className="flex min-w-0 items-center gap-2 font-medium text-[var(--text-primary)]">
+                              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
                               <span className="truncate">{conv.title}</span>
                             </span>
-                            <span className="shrink-0 font-mono text-[10px] text-[#8A847A]">
+                            <span className="shrink-0 font-mono text-[10px] text-[var(--text-muted)]">
                               {new Date(conv.updated_at).toLocaleDateString()}
                             </span>
                           </button>
@@ -1102,7 +1105,7 @@ export function ChatPage() {
                       className={`animate-message-in flex gap-3 ${isUser ? "justify-end" : "justify-start"}`}
                     >
                       {!isUser && (
-                        <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] text-[#111110]">
+                        <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]">
                           <Bot className="h-3.5 w-3.5" />
                         </div>
                       )}
@@ -1110,18 +1113,18 @@ export function ChatPage() {
                       <div
                         className={
                           isUser
-                            ? "max-w-[85%] rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-4 py-3 text-[15px] leading-[1.65] text-[#111110]"
-                            : "min-w-0 max-w-[90%] flex-1 py-0.5 text-[#111110]"
+                            ? "max-w-[85%] rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-4 py-3 text-[15px] leading-[1.65] text-[var(--text-primary)]"
+                            : "min-w-0 max-w-[90%] flex-1 py-0.5 text-[var(--text-primary)]"
                         }
                       >
                         {!isUser && (
                           <div className="mb-2 flex flex-wrap items-center gap-2">
-                            <span className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#5C5A54]">
+                            <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[var(--text-secondary)]">
                               {msg.model_id ?? selectedModel?.id ?? "assistant"}
                             </span>
 
                             {msg.recovered_from && (
-                              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-2 py-0.5 font-mono text-[10px] text-[#5C5A54]">
+                              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                                 <RefreshCcw className="h-2.5 w-2.5" />
                                 Recovered automatically: switched from{" "}
                                 {msg.recovered_from} to {msg.model_id} (
@@ -1148,7 +1151,7 @@ export function ChatPage() {
                       </div>
 
                       {isUser && (
-                        <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] text-[#5C5A54]">
+                        <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
                           <UserIcon className="h-3.5 w-3.5" />
                         </div>
                       )}
@@ -1160,7 +1163,7 @@ export function ChatPage() {
               {(streamError || voiceError) && (
                 <div
                   role="alert"
-                  className="animate-toast-in flex items-start gap-2.5 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3.5 text-xs text-[#A63A2B]"
+                  className="animate-toast-in flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3.5 text-xs text-[var(--accent-error)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{streamError || voiceError}</span>
@@ -1172,12 +1175,12 @@ export function ChatPage() {
           </main>
 
           {/* Single-Row Gemini-Style Swiss Composer */}
-          <footer className="border-t border-[#DAD6CC] bg-[#F5F3EE] px-4 pt-2 pb-3">
+          <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 pt-2 pb-3">
             <div className="mx-auto max-w-3xl">
               {composerUploadError && (
                 <div
                   role="alert"
-                  className="animate-toast-in mb-2 flex items-start justify-between gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 px-3 py-2 text-xs text-[#A63A2B]"
+                  className="animate-toast-in mb-2 flex items-start justify-between gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 px-3 py-2 text-xs text-[var(--accent-error)]"
                 >
                   <div className="flex items-start gap-2">
                     <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -1187,7 +1190,7 @@ export function ChatPage() {
                     type="button"
                     onClick={clearComposerUploadError}
                     aria-label="Dismiss upload error"
-                    className="rounded-[2px] p-0.5 text-[#A63A2B] hover:bg-[#FAF9F5]"
+                    className="rounded-[2px] p-0.5 text-[var(--accent-error)] hover:bg-[var(--bg-surface)]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -1199,7 +1202,7 @@ export function ChatPage() {
                 onDragOver={handleComposerDragOver}
                 onDragLeave={handleComposerDragLeave}
                 onDrop={handleComposerDrop}
-                className="relative rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] shadow-[0_1px_3px_rgba(17,17,16,0.05)] transition-[border-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-[#111110]"
+                className="relative rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-float)] transition-[border-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:border-[var(--text-primary)]"
               >
                 <input
                   ref={composerFileInputRef}
@@ -1218,10 +1221,10 @@ export function ChatPage() {
                 {isDraggingOverComposer && (
                   <div
                     aria-hidden="true"
-                    className="animate-toast-in pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-1.5 rounded-[2px] border-[1.5px] border-dashed border-[#111110] bg-[#E6E1D6]/85 p-3 text-center"
+                    className="animate-toast-in pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-1.5 rounded-[2px] border-[1.5px] border-dashed border-[var(--text-primary)] bg-[var(--bg-hover)]/85 p-3 text-center"
                   >
-                    <UploadCloud className="h-4 w-4 text-[#111110]" />
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111110]">
+                    <UploadCloud className="h-4 w-4 text-[var(--text-primary)]" />
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]">
                       DROP FILES TO UPLOAD &amp; ATTACH
                     </span>
                   </div>
@@ -1232,9 +1235,9 @@ export function ChatPage() {
                   activeAssistant ||
                   composerActiveUploads.length > 0 ||
                   composerFailedUploads.length > 0) && (
-                  <div className="flex flex-wrap items-center gap-1.5 border-b border-[#DAD6CC]/70 px-3 pt-2 pb-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-hairline)]/70 px-3 pt-2 pb-1.5">
                     {activeAssistant && (
-                      <span className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[#111110] bg-[#EFECE5] px-2 py-0.5 text-xs text-[#111110]">
+                      <span className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--text-primary)] bg-[var(--bg-rail)] px-2 py-0.5 text-xs text-[var(--text-primary)]">
                         <Bot className="h-3 w-3 shrink-0" />
                         <span className="max-w-[160px] truncate font-medium">
                           {activeAssistant.name}
@@ -1243,7 +1246,7 @@ export function ChatPage() {
                           type="button"
                           onClick={() => setActiveAssistant(null)}
                           aria-label="Clear active assistant"
-                          className="rounded-[2px] p-0.5 text-[#5C5A54] hover:bg-[#FAF9F5] hover:text-[#111110]"
+                          className="rounded-[2px] p-0.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -1256,17 +1259,17 @@ export function ChatPage() {
                       return (
                         <span
                           key={doc.id}
-                          className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[#2D5A43]/30 bg-[#EAF0EC] px-2 py-0.5 text-xs text-[#111110]"
+                          className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--accent-sage)]/30 bg-[var(--accent-sage-tint)] px-2 py-0.5 text-xs text-[var(--text-primary)]"
                         >
                           <span
-                            className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#2D5A43]"
+                            className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent-sage)]"
                             aria-hidden="true"
                           />
-                          <FileText className="h-3 w-3 shrink-0 text-[#2D5A43]" />
+                          <FileText className="h-3 w-3 shrink-0 text-[var(--accent-sage)]" />
                           <span className="max-w-[160px] truncate">
                             {doc.filename}
                           </span>
-                          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.04em] text-[#2D5A43]">
+                          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.04em] text-[var(--accent-sage)]">
                             READY
                           </span>
                           <button
@@ -1277,7 +1280,7 @@ export function ChatPage() {
                               )
                             }
                             aria-label={`Detach ${doc.filename}`}
-                            className="rounded-[2px] p-0.5 text-[#2D5A43] hover:bg-[#FAF9F5] hover:text-[#111110]"
+                            className="rounded-[2px] p-0.5 text-[var(--accent-sage)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -1288,16 +1291,16 @@ export function ChatPage() {
                     {composerActiveUploads.map((item) => (
                       <div
                         key={item.localId}
-                        className="animate-toast-in flex min-w-[180px] flex-col gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-2.5 py-1 text-xs text-[#5C5A54]"
+                        className="animate-toast-in flex min-w-[180px] flex-col gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="flex min-w-0 items-center gap-1.5">
-                            <Loader2 className="h-3 w-3 shrink-0 animate-spin text-[#5C5A54]" />
-                            <span className="max-w-[130px] truncate text-[#111110]">
+                            <Loader2 className="h-3 w-3 shrink-0 animate-spin text-[var(--text-secondary)]" />
+                            <span className="max-w-[130px] truncate text-[var(--text-primary)]">
                               {item.filename}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.04em] text-[#5C5A54]">
+                          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--text-secondary)]">
                             {item.stage === "uploading"
                               ? "UPLOADING..."
                               : item.stage === "registering"
@@ -1313,7 +1316,7 @@ export function ChatPage() {
                       <span
                         key={item.localId}
                         title={item.error}
-                        className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 px-2 py-0.5 text-xs text-[#A63A2B]"
+                        className="animate-toast-in inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 px-2 py-0.5 text-xs text-[var(--accent-error)]"
                       >
                         <AlertCircle className="h-3 w-3 shrink-0" />
                         <span className="max-w-[140px] truncate font-medium">
@@ -1322,7 +1325,7 @@ export function ChatPage() {
                         <button
                           type="button"
                           onClick={() => void retryComposerUpload(item.localId)}
-                          className="inline-flex items-center gap-0.5 rounded-[2px] border border-[#A63A2B]/40 bg-[#FAF9F5] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#A63A2B] hover:bg-[#A63A2B] hover:text-[#FAF9F5]"
+                          className="inline-flex items-center gap-0.5 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[var(--accent-error)] hover:bg-[var(--accent-error)] hover:text-[#FAF9F5]"
                         >
                           <RotateCcw className="h-2.5 w-2.5" />
                           Retry
@@ -1331,7 +1334,7 @@ export function ChatPage() {
                           type="button"
                           onClick={() => dismissComposerUpload(item.localId)}
                           aria-label={`Remove failed upload ${item.filename}`}
-                          className="rounded-[2px] p-0.5 text-[#A63A2B] hover:bg-[#FAF9F5]"
+                          className="rounded-[2px] p-0.5 text-[var(--accent-error)] hover:bg-[var(--bg-surface)]"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -1357,8 +1360,8 @@ export function ChatPage() {
                       title="Attach documents, prompts, assistants, or start a new chat"
                       className={`relative inline-flex h-8 w-8 items-center justify-center rounded-[2px] transition-colors duration-150 ${
                         composerMenuOpen
-                          ? "bg-[#111110] text-[#FAF9F5]"
-                          : "text-[#5C5A54] hover:bg-[#E6E1D6] hover:text-[#111110]"
+                          ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {composerMenuOpen ? (
@@ -1369,7 +1372,7 @@ export function ChatPage() {
                       {!composerMenuOpen &&
                         (attachedDocumentIds.length > 0 || activeAssistant) && (
                           <span
-                            className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-[1px] bg-[#B84A32]"
+                            className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-[1px] bg-[var(--accent-terracotta)]"
                             aria-hidden="true"
                           />
                         )}
@@ -1379,7 +1382,7 @@ export function ChatPage() {
                       <div
                         role="menu"
                         aria-label="Composer quick actions"
-                        className="animate-popover-top origin-bottom-left absolute bottom-full left-0 z-40 mb-2 w-56 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-1.5 shadow-[0_1px_3px_rgba(17,17,16,0.05)]"
+                        className="animate-popover-top origin-bottom-left absolute bottom-full left-0 z-40 mb-2 w-56 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--shadow-float)]"
                       >
                         <button
                           type="button"
@@ -1388,9 +1391,9 @@ export function ChatPage() {
                             setComposerMenuOpen(false);
                             composerFileInputRef.current?.click();
                           }}
-                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[#111110] transition-colors duration-150 hover:bg-[#E6E1D6]"
+                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                         >
-                          <UploadCloud className="h-3.5 w-3.5 text-[#5C5A54]" />
+                          <UploadCloud className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                           <span>Upload from device</span>
                         </button>
 
@@ -1404,14 +1407,14 @@ export function ChatPage() {
                               .catch(() => {});
                             setDocsModalOpen(true);
                           }}
-                          className="flex w-full items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[#111110] transition-colors duration-150 hover:bg-[#E6E1D6]"
+                          className="flex w-full items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <Paperclip className="h-3.5 w-3.5 text-[#5C5A54]" />
+                            <Paperclip className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                             <span>Attach existing documents</span>
                           </span>
                           {attachedDocumentIds.length > 0 && (
-                            <span className="rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[10px] text-[#111110]">
+                            <span className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-primary)]">
                               {attachedDocumentIds.length}
                             </span>
                           )}
@@ -1424,9 +1427,9 @@ export function ChatPage() {
                             setComposerMenuOpen(false);
                             setPromptsOpen(true);
                           }}
-                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[#111110] transition-colors duration-150 hover:bg-[#E6E1D6]"
+                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                         >
-                          <BookmarkPlus className="h-3.5 w-3.5 text-[#5C5A54]" />
+                          <BookmarkPlus className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                           <span>Prompt library</span>
                         </button>
 
@@ -1437,21 +1440,21 @@ export function ChatPage() {
                             setComposerMenuOpen(false);
                             setAssistantsOpen(true);
                           }}
-                          className="flex w-full items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[#111110] transition-colors duration-150 hover:bg-[#E6E1D6]"
+                          className="flex w-full items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <Bot className="h-3.5 w-3.5 text-[#5C5A54]" />
+                            <Bot className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                             <span>Custom assistants</span>
                           </span>
                           {activeAssistant && (
                             <span
-                              className="h-1.5 w-1.5 rounded-[1px] bg-[#2D5A43]"
+                              className="h-1.5 w-1.5 rounded-[1px] bg-[var(--accent-sage)]"
                               aria-hidden="true"
                             />
                           )}
                         </button>
 
-                        <div className="my-1.5 border-t border-[#DAD6CC]" />
+                        <div className="my-1.5 border-t border-[var(--border-hairline)]" />
 
                         <button
                           type="button"
@@ -1460,9 +1463,9 @@ export function ChatPage() {
                             setComposerMenuOpen(false);
                             handleNewChat();
                           }}
-                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[#111110] transition-colors duration-150 hover:bg-[#E6E1D6]"
+                          className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
                         >
-                          <Plus className="h-3.5 w-3.5 text-[#5C5A54]" />
+                          <Plus className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                           <span>New chat</span>
                         </button>
                       </div>
@@ -1481,7 +1484,7 @@ export function ChatPage() {
                         ? `Ask ${selectedModel.display_name}...`
                         : "Ask OmniChat..."
                     }
-                    className="min-h-[34px] max-h-36 flex-1 min-w-0 resize-none bg-transparent px-1 py-1.5 text-[15px] leading-snug text-[#111110] placeholder:text-[#8A847A] focus:outline-none"
+                    className="min-h-[34px] max-h-36 flex-1 min-w-0 resize-none bg-transparent px-1 py-1.5 text-[15px] leading-snug text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                   />
 
                   {/* Right: Inline Model Selector + Smart Mic / Send / Stop Slot */}
@@ -1505,7 +1508,7 @@ export function ChatPage() {
                         onClick={handleStopStreaming}
                         title="Stop response"
                         aria-label="Stop generating"
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[#A63A2B] text-[#FAF9F5] transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#8E3023] active:translate-y-[1px]"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[var(--accent-error)] text-[#FAF9F5] transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:translate-y-[1px]"
                       >
                         <Square className="h-3.5 w-3.5 fill-current" />
                       </button>
@@ -1517,7 +1520,7 @@ export function ChatPage() {
                             onClick={toggleListening}
                             title="Stop voice dictation"
                             aria-label="Stop voice input"
-                            className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#B84A32] bg-[#FAF9F5] text-[#B84A32] transition-colors duration-150"
+                            className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--accent-terracotta)] bg-[var(--bg-surface)] text-[var(--accent-terracotta)] transition-colors duration-150"
                           >
                             <VoiceWaveform active={isListening} />
                           </button>
@@ -1527,7 +1530,7 @@ export function ChatPage() {
                           onClick={() => void handleSend()}
                           title="Send message"
                           aria-label="Send message"
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[#111110] text-[#FAF9F5] transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#2A2926] active:translate-y-[1px]"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--btn-primary-hover)] active:translate-y-[1px]"
                         >
                           <Send className="h-3.5 w-3.5" />
                         </button>
@@ -1549,8 +1552,8 @@ export function ChatPage() {
                         }
                         className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40 ${
                           isListening
-                            ? "border border-[#B84A32] bg-[#FAF9F5] text-[#B84A32]"
-                            : "text-[#5C5A54] hover:bg-[#E6E1D6] hover:text-[#111110]"
+                            ? "border border-[var(--accent-terracotta)] bg-[var(--bg-surface)] text-[var(--accent-terracotta)]"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                         }`}
                       >
                         {isListening ? (
@@ -1563,7 +1566,7 @@ export function ChatPage() {
                   </div>
                 </div>
               </div>
-              <p className="mt-1.5 text-center text-[11px] text-[#8A847A]">
+              <p className="mt-1.5 text-center text-[11px] text-[var(--text-muted)]">
                 OmniChat can make mistakes. Local Ollama stays on device.
               </p>
             </div>

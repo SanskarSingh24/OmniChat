@@ -5,13 +5,13 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#111110] text-[#FAF9F5] border border-[#111110] hover:bg-[#2A2926] hover:border-[#2A2926]",
+    "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border border-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] hover:border-[var(--btn-primary-hover)]",
   secondary:
-    "bg-[#FAF9F5] text-[#111110] border border-[#DAD6CC] hover:border-[#111110] hover:bg-[#EFECE5]",
+    "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]",
   ghost:
-    "bg-transparent text-[#5C5A54] border border-transparent hover:bg-[#EFECE5] hover:text-[#111110]",
+    "bg-transparent text-[var(--text-secondary)] border border-transparent hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]",
   danger:
-    "bg-[#A63A2B] text-[#FAF9F5] border border-[#A63A2B] hover:bg-[#8E3023]",
+    "bg-[var(--accent-error)] text-[#FAF9F5] border border-[var(--accent-error)] hover:opacity-90",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -33,7 +33,7 @@ export function buttonClasses({
 } = {}): string {
   const bracketClass = brackets ? "corner-brackets-outer" : "";
   return [
-    "inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase tracking-[0.06em] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-[1px] disabled:active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110] disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-[2px] font-mono font-medium uppercase tracking-[0.06em] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-[1px] disabled:active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     bracketClass,

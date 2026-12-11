@@ -197,7 +197,7 @@ export function UnifiedModelSelector({
       <div
         key={model.id}
         className={`flex items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 transition-colors duration-150 ${
-          isSelected ? "bg-[#E6E1D6]" : "hover:bg-[#E6E1D6]"
+          isSelected ? "bg-[var(--bg-hover)]" : "hover:bg-[var(--bg-hover)]"
         }`}
       >
         <button
@@ -210,14 +210,14 @@ export function UnifiedModelSelector({
         >
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
             {isSelected ? (
-              <Check className="h-3.5 w-3.5 text-[#111110]" />
+              <Check className="h-3.5 w-3.5 text-[var(--text-primary)]" />
             ) : null}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-semibold text-[#111110]">
+            <div className="truncate text-xs font-semibold text-[var(--text-primary)]">
               {model.display_name}
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#5C5A54]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.05em] text-[var(--text-secondary)]">
               {providerLabel}
             </div>
           </div>
@@ -225,9 +225,9 @@ export function UnifiedModelSelector({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {model.is_installed_locally && (
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-[#2D5A43]/30 bg-[#EAF0EC] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#2D5A43]">
+            <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--accent-sage)]/30 bg-[var(--accent-sage-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[var(--accent-sage)]">
               <span
-                className="h-1.5 w-1.5 rounded-[1px] bg-[#2D5A43]"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[var(--accent-sage)]"
                 aria-hidden="true"
               />
               Installed
@@ -237,8 +237,8 @@ export function UnifiedModelSelector({
           <span
             className={`rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] ${
               model.access_mode === "local"
-                ? "border-[#111110] bg-[#111110] text-[#FAF9F5]"
-                : "border-[#DAD6CC] bg-[#FAF9F5] text-[#5C5A54]"
+                ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
             }`}
           >
             {shortTag}
@@ -252,7 +252,7 @@ export function UnifiedModelSelector({
                 setOpen(false);
                 onOpenApiKeys();
               }}
-              className="inline-flex items-center gap-1 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#A63A2B] transition-colors duration-150 hover:bg-[#A63A2B] hover:text-[#FAF9F5]"
+              className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[var(--accent-error)] transition-colors duration-150 hover:bg-[var(--accent-error)] hover:text-[#FAF9F5]"
             >
               <KeyRound className="h-2.5 w-2.5" />
               Key Required
@@ -275,10 +275,10 @@ export function UnifiedModelSelector({
         aria-expanded={open}
         className={
           isComposer
-            ? `inline-flex h-8 min-w-0 max-w-[140px] items-center justify-between gap-1.5 rounded-[2px] px-2 text-left text-xs font-medium text-[#111110] transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E6E1D6] sm:max-w-[210px] ${
+            ? `inline-flex h-8 min-w-0 max-w-[140px] items-center justify-between gap-1.5 rounded-[2px] px-2 text-left text-xs font-medium text-[var(--text-primary)] transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--bg-hover)] sm:max-w-[210px] ${
                 switchFlash ? "animate-model-switch" : ""
               }`
-            : `inline-flex min-w-0 max-w-[235px] items-center justify-between gap-2 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2.5 py-1.5 text-left text-xs font-medium text-[#111110] transition-[background-color,border-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#111110] sm:min-w-[220px] sm:max-w-[330px] ${
+            : `inline-flex min-w-0 max-w-[235px] items-center justify-between gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--text-primary)] sm:min-w-[220px] sm:max-w-[330px] ${
                 switchFlash ? "animate-model-switch" : ""
               }`
         }
@@ -287,21 +287,23 @@ export function UnifiedModelSelector({
           {isComposer ? (
             <span
               className={`h-1.5 w-1.5 shrink-0 rounded-[1px] ${
-                isSelectedHealthy ? "bg-[#2D5A43]" : "bg-[#8A847A]"
+                isSelectedHealthy
+                  ? "bg-[var(--accent-sage)]"
+                  : "bg-[var(--text-muted)]"
               }`}
               aria-hidden="true"
             />
           ) : selectedModel?.access_mode === "local" ? (
-            <Cpu className="h-3.5 w-3.5 shrink-0 text-[#111110]" />
+            <Cpu className="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" />
           ) : (
-            <Cloud className="h-3.5 w-3.5 shrink-0 text-[#5C5A54]" />
+            <Cloud className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
           )}
 
           {!isComposer && activeProviderTag && (
-            <span className="hidden shrink-0 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#5C5A54] sm:inline-flex sm:items-center sm:gap-1">
+            <span className="hidden shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[var(--text-secondary)] sm:inline-flex sm:items-center sm:gap-1">
               {isSelectedHealthy && (
                 <span
-                  className="h-1.5 w-1.5 rounded-[1px] bg-[#2D5A43]"
+                  className="h-1.5 w-1.5 rounded-[1px] bg-[var(--accent-sage)]"
                   aria-hidden="true"
                 />
               )}
@@ -314,7 +316,7 @@ export function UnifiedModelSelector({
           </span>
         </div>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-[#5C5A54] transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -327,7 +329,7 @@ export function UnifiedModelSelector({
           disabled={refreshing}
           title="Refresh models and probe local Ollama"
           aria-label="Refresh models"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] text-[#5C5A54] transition-colors duration-150 hover:border-[#111110] hover:bg-[#E6E1D6] hover:text-[#111110] disabled:opacity-50"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -339,23 +341,23 @@ export function UnifiedModelSelector({
         <div
           role="listbox"
           aria-label="Unified AI Models"
-          className={`absolute z-40 w-[min(calc(100vw-2rem),400px)] rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-2 shadow-[0_1px_3px_rgba(17,17,16,0.05)] ${
+          className={`absolute z-40 w-[min(calc(100vw-2rem),400px)] rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-float)] ${
             isTop
               ? "animate-popover-top origin-bottom-right bottom-full right-[-40px] mb-2 sm:right-0"
               : "animate-popover-bottom origin-top-left left-0 top-full mt-1.5"
           }`}
         >
           {/* Single unified search input — no Local/Instant tabs */}
-          <div className="mb-2 flex items-center gap-1.5 border-b border-[#DAD6CC] pb-2">
+          <div className="mb-2 flex items-center gap-1.5 border-b border-[var(--border-hairline)] pb-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#8A847A]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search all local & cloud models..."
                 autoFocus
-                className="w-full rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-2 pl-8 pr-3 text-xs text-[#111110] placeholder:text-[#8A847A] focus:border-[#111110] focus:outline-none"
+                className="w-full rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none"
               />
             </div>
 
@@ -366,7 +368,7 @@ export function UnifiedModelSelector({
                 disabled={refreshing}
                 title="Refresh models and probe local Ollama"
                 aria-label="Refresh models"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] transition-colors duration-150 hover:border-[#111110] hover:bg-[#E6E1D6] hover:text-[#111110] disabled:opacity-50"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -377,14 +379,14 @@ export function UnifiedModelSelector({
 
           <div className="max-h-72 space-y-3 overflow-y-auto pr-0.5">
             {filteredModels.length === 0 ? (
-              <p className="px-3 py-6 text-center font-mono text-[11px] uppercase tracking-[0.04em] text-[#8A847A]">
+              <p className="px-3 py-6 text-center font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--text-muted)]">
                 No matching models found.
               </p>
             ) : (
               <>
                 {localModels.length > 0 && (
                   <div>
-                    <div className="mb-1 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8A847A]">
+                    <div className="mb-1 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                       Local / Ollama
                     </div>
                     <div className="space-y-0.5">
@@ -395,7 +397,7 @@ export function UnifiedModelSelector({
 
                 {cloudModels.length > 0 && (
                   <div>
-                    <div className="mb-1 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8A847A]">
+                    <div className="mb-1 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                       Cloud
                     </div>
                     <div className="space-y-0.5">

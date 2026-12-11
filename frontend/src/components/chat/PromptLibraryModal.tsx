@@ -116,7 +116,7 @@ export function PromptLibraryModal({
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3 text-xs text-[#A63A2B]"
+          className="mb-4 flex items-start gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3 text-xs text-[var(--accent-error)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
@@ -126,7 +126,7 @@ export function PromptLibraryModal({
       {showCreateForm && (
         <form
           onSubmit={(e) => void handleCreate(e)}
-          className="mb-4 space-y-3 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] p-4"
+          className="mb-4 space-y-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] p-4"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <Input
@@ -180,13 +180,13 @@ export function PromptLibraryModal({
       {/* Search & Category Filter */}
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8A847A]" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search prompts..."
-            className="w-full rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-2 pl-8 pr-3 text-xs text-[#111110] placeholder:text-[#8A847A] focus:border-[#111110] focus:outline-none"
+            className="w-full rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none"
           />
         </div>
 
@@ -194,7 +194,7 @@ export function PromptLibraryModal({
           aria-label="Filter by category"
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#111110] focus:border-[#111110] focus:outline-none"
+          className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
         >
           <option value="all">All Categories</option>
           {categories.map((cat) => (
@@ -211,30 +211,30 @@ export function PromptLibraryModal({
       {/* Prompt List */}
       <div className="mt-4 max-h-80 space-y-2.5 overflow-y-auto pr-1">
         {loading ? (
-          <div className="py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[#8A847A]">
+          <div className="py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
             Loading saved prompts...
           </div>
         ) : filteredPrompts.length === 0 ? (
-          <div className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[#8A847A]">
+          <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-10 text-center font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
             No saved prompts match your filter.
           </div>
         ) : (
           filteredPrompts.map((prompt) => (
             <div
               key={prompt.id}
-              className="rounded-[2px] border border-[#DAD6CC] bg-[#F5F3EE] p-3.5"
+              className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-[#111110]">
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                       {prompt.title}
                     </h3>
                     {prompt.category && (
                       <Badge variant="paper">{prompt.category}</Badge>
                     )}
                   </div>
-                  <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-[#5C5A54]">
+                  <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
                     {prompt.content}
                   </p>
                 </div>
@@ -256,7 +256,7 @@ export function PromptLibraryModal({
                     onClick={() => void onDeletePrompt(prompt.id)}
                     title="Delete prompt"
                     aria-label={`Delete ${prompt.title}`}
-                    className="rounded-[2px] border border-transparent p-1.5 text-[#5C5A54] transition-colors duration-150 hover:border-[#A63A2B]/40 hover:bg-[#A63A2B]/10 hover:text-[#A63A2B]"
+                    className="rounded-[2px] border border-transparent p-1.5 text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--accent-error)]/40 hover:bg-[var(--accent-error)]/10 hover:text-[var(--accent-error)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

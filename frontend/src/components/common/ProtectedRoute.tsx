@@ -20,9 +20,9 @@ export function ProtectedRoute({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5F3EE] text-[#111110]">
-        <Loader2 className="h-6 w-6 animate-spin text-[#111110]" />
-        <p className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5C5A54]">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        <Loader2 className="h-6 w-6 animate-spin text-[var(--text-primary)]" />
+        <p className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-secondary)]">
           Loading workspace...
         </p>
       </div>
@@ -35,15 +35,15 @@ export function ProtectedRoute({
 
   if (!profile) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F3EE] px-4 text-[#111110]">
-        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-8 text-center">
-          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#A63A2B]/35 bg-[#A63A2B]/10 text-[#A63A2B]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 text-[var(--text-primary)]">
+        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--accent-error)]/35 bg-[var(--accent-error)]/10 text-[var(--accent-error)]">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-[#111110]">
+          <h1 className="mt-4 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)]">
             Could not verify your profile
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#5C5A54]">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
             {profileError ||
               "Unable to reach the OmniChat backend API. Please ensure the API server is running."}
           </p>
@@ -71,15 +71,15 @@ export function ProtectedRoute({
 
   if (requireAdmin && profile.role !== "admin") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F3EE] px-4 text-[#111110]">
-        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-8 text-center">
-          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#A63A2B]/35 bg-[#A63A2B]/10 text-[#A63A2B]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 text-[var(--text-primary)]">
+        <div className="corner-brackets w-full max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+          <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--accent-error)]/35 bg-[var(--accent-error)]/10 text-[var(--accent-error)]">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-[#111110]">
+          <h1 className="mt-4 font-serif text-2xl leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)]">
             Administrator Access Required
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#5C5A54]">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
             Your account does not have administrator privileges for this page.
           </p>
           <Link

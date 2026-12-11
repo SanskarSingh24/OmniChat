@@ -29,6 +29,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { MarkdownMessage } from "@/components/chat/MarkdownMessage";
 import { TypingIndicator } from "@/components/chat/TypingIndicator";
 import { UserAccountMenu } from "@/components/common/UserAccountMenu";
@@ -42,7 +43,7 @@ import {
   mergeUnifiedModels,
 } from "@/components/models/UnifiedModelSelector";
 import { Badge } from "@/components/ui/Badge";
-import { BrandMark } from "@/components/ui/BrandMark";
+import { OmniChatLogo } from "@/components/OmniChatLogo";
 import { buttonClasses } from "@/components/ui/Button";
 import { VoiceWaveform } from "@/components/ui/VoiceWaveform";
 import { useAuth } from "@/contexts/AuthContext";
@@ -719,19 +720,21 @@ export function BattleArenaPage() {
   );
 
   return (
-    <div className="flex h-screen flex-col bg-[#F5F3EE] text-[#111110]">
+    <div className="flex h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Top Arena Bar */}
-      <header className="sticky top-0 z-30 h-14 shrink-0 border-b border-[#DAD6CC] bg-[#F5F3EE] px-4 sm:px-6">
+      <header className="sticky top-0 z-30 h-14 shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 sm:px-6">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link to="/chat" aria-label="OmniChat Workspace">
-              <BrandMark size="sm" subtitle="Arena" />
+              <OmniChatLogo size="sm" subtitle="Arena" />
             </Link>
           </div>
 
           <WorkspaceNavTabs />
 
           <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle iconOnly className="h-8 w-8" />
+
             <WorkspaceDropdown
               isAdmin={profile?.role === "admin"}
               label="Navigate"
@@ -745,22 +748,22 @@ export function BattleArenaPage() {
       <main className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
         <div className="mx-auto max-w-7xl space-y-6">
           {/* Arena Toolbar & Dynamic Lane Selectors */}
-          <section className="space-y-3 rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] p-3.5 sm:p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#DAD6CC] pb-3">
+          <section className="space-y-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] p-3.5 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-hairline)] pb-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#111110]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2D5A43]" />
+                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)]" />
                   {lanes.length} MODELS ACTIVE
                 </span>
 
                 {assistants.length > 0 && (
                   <div className="flex items-center gap-1.5">
-                    <Bot className="h-3.5 w-3.5 text-[#5C5A54]" />
+                    <Bot className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                     <select
                       aria-label="Arena system assistant"
                       value={selectedAssistantId}
                       onChange={(e) => setSelectedAssistantId(e.target.value)}
-                      className="rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#111110] focus:border-[#111110] focus:outline-none"
+                      className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
                     >
                       <option value="">No System Assistant</option>
                       {assistants.map((a) => (
@@ -778,7 +781,7 @@ export function BattleArenaPage() {
                   <button
                     type="button"
                     onClick={() => setHorizontalScrollMode((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#111110] transition-colors hover:bg-[#E6E1D6]"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]"
                   >
                     {horizontalScrollMode ? (
                       <>
@@ -807,7 +810,7 @@ export function BattleArenaPage() {
                   <button
                     type="button"
                     onClick={handleClearAll}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#5C5A54] transition-colors hover:border-[#111110] hover:bg-[#E6E1D6] hover:text-[#111110]"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Clear All
@@ -817,7 +820,7 @@ export function BattleArenaPage() {
                 <button
                   type="button"
                   onClick={handleAddLane}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#E6E1D6]"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   ADD MODEL
@@ -830,7 +833,7 @@ export function BattleArenaPage() {
               {lanes.map((lane, idx) => (
                 <div
                   key={lane.id}
-                  className={`flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-3 py-2 ${
+                  className={`flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 ${
                     lanes.length >= 4 && horizontalScrollMode
                       ? "min-w-[360px] flex-1 shrink-0"
                       : ""
@@ -843,7 +846,7 @@ export function BattleArenaPage() {
                     {lane.isStreaming && (
                       <span
                         title="Streaming"
-                        className="h-2 w-2 rounded-full bg-[#2D5A43] animate-pulse"
+                        className="h-2 w-2 rounded-full bg-[var(--accent-sage)] animate-pulse"
                       />
                     )}
                   </div>
@@ -871,7 +874,7 @@ export function BattleArenaPage() {
                             : `Remove ${formatLaneLabel(idx)}`
                         }
                         aria-label={`Remove ${formatLaneLabel(idx)}`}
-                        className="rounded-[2px] p-1 text-[#5C5A54] transition-colors hover:bg-[#E6E1D6] hover:text-[#A63A2B] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-[2px] p-1 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--accent-error)] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -884,14 +887,14 @@ export function BattleArenaPage() {
 
           {/* Rounds Output Area */}
           {rounds.length === 0 ? (
-            <div className="corner-brackets mx-auto mt-6 max-w-2xl rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-8 text-center">
-              <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#111110] bg-[#111110] text-[#FAF9F5]">
+            <div className="corner-brackets mx-auto mt-6 max-w-2xl rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+              <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
                 <Swords className="h-5 w-5" />
               </div>
-              <h2 className="mt-4 font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[#111110]">
+              <h2 className="mt-4 font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
                 Compare Models Side by Side
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#5C5A54]">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Pick {lanes.length} or more models—cloud or running on your
                 computer—and send one prompt to see speed and answer quality
                 together. Click <span className="font-mono">+ ADD MODEL</span>{" "}
@@ -915,16 +918,16 @@ export function BattleArenaPage() {
               return (
                 <section
                   key={round.id}
-                  className="animate-message-in space-y-4 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-4 sm:p-5"
+                  className="animate-message-in space-y-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5"
                 >
                   {/* Prompt Header + Round Vote Controls */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DAD6CC] pb-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3.5">
                     <div className="min-w-0 flex-1">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8A847A]">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                         Round {String(roundIdx + 1).padStart(2, "0")} Prompt ·{" "}
                         {round.results.length} Lanes
                       </span>
-                      <p className="mt-1 whitespace-pre-wrap text-[15px] font-medium leading-relaxed text-[#111110]">
+                      <p className="mt-1 whitespace-pre-wrap text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                         {round.prompt}
                       </p>
                     </div>
@@ -951,8 +954,8 @@ export function BattleArenaPage() {
                             }
                             className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors duration-150 ${
                               round.winnerLaneId === round.results[0].laneId
-                                ? "border-[#2D5A43] bg-[#2D5A43] text-[#FAF9F5]"
-                                : "border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                                ? "border-[var(--accent-sage)] bg-[var(--accent-sage)] text-[#FAF9F5]"
+                                : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                             }`}
                           >
                             01 Wins
@@ -962,8 +965,8 @@ export function BattleArenaPage() {
                             onClick={() => handleVote(round.id, "tie")}
                             className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors duration-150 ${
                               round.winnerLaneId === "tie"
-                                ? "border-[#2D5A43] bg-[#2D5A43] text-[#FAF9F5]"
-                                : "border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                                ? "border-[var(--accent-sage)] bg-[var(--accent-sage)] text-[#FAF9F5]"
+                                : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                             }`}
                           >
                             Tie
@@ -975,8 +978,8 @@ export function BattleArenaPage() {
                             }
                             className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors duration-150 ${
                               round.winnerLaneId === round.results[1].laneId
-                                ? "border-[#2D5A43] bg-[#2D5A43] text-[#FAF9F5]"
-                                : "border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                                ? "border-[var(--accent-sage)] bg-[var(--accent-sage)] text-[#FAF9F5]"
+                                : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                             }`}
                           >
                             02 Wins
@@ -988,8 +991,8 @@ export function BattleArenaPage() {
                           onClick={() => handleVote(round.id, "tie")}
                           className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors duration-150 ${
                             round.winnerLaneId === "tie"
-                              ? "border-[#2D5A43] bg-[#2D5A43] text-[#FAF9F5]"
-                              : "border-[#DAD6CC] bg-[#F5F3EE] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                              ? "border-[var(--accent-sage)] bg-[var(--accent-sage)] text-[#FAF9F5]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                           }`}
                         >
                           Tie
@@ -1009,54 +1012,54 @@ export function BattleArenaPage() {
                       return (
                         <div
                           key={res.laneId}
-                          className={`flex flex-col rounded-[2px] border bg-[#F5F3EE] p-4 transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`flex flex-col rounded-[2px] border bg-[var(--bg-canvas)] p-4 transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isWinner
-                              ? "border-[#DAD6CC] border-t-2 border-t-[#111110]"
-                              : "border-[#DAD6CC]"
+                              ? "border-[var(--border-hairline)] border-t-2 border-t-[var(--text-primary)]"
+                              : "border-[var(--border-hairline)]"
                           } ${
                             round.results.length >= 4 && horizontalScrollMode
                               ? "min-w-[360px] flex-1 shrink-0"
                               : ""
                           }`}
                         >
-                          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#DAD6CC] pb-2.5">
+                          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
                             <div className="flex min-w-0 items-center gap-2">
                               <Badge variant={laneIdx === 0 ? "ink" : "paper"}>
                                 {formatLaneLabel(laneIdx)}
                               </Badge>
                               <span
                                 title={res.modelId}
-                                className="truncate font-mono text-[11px] font-medium text-[#111110]"
+                                className="truncate font-mono text-[11px] font-medium text-[var(--text-primary)]"
                               >
                                 {res.displayName || res.modelId}
                               </span>
                               {res.isStreaming && (
-                                <span className="h-2 w-2 shrink-0 rounded-full bg-[#2D5A43] animate-pulse" />
+                                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-sage)] animate-pulse" />
                               )}
                               {isWinner && (
-                                <span className="animate-toast-in inline-flex items-center gap-1 rounded-[2px] bg-[#EAF0EC] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#2D5A43]">
+                                <span className="animate-toast-in inline-flex items-center gap-1 rounded-[2px] bg-[var(--accent-sage-tint)] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[var(--accent-sage)]">
                                   <Trophy className="h-2.5 w-2.5" />
                                   WINNER
                                 </span>
                               )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[#5C5A54]">
+                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--text-secondary)]">
                               {res.ttftMs !== null && (
                                 <span
                                   title="Time to First Token"
-                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-1.5 py-0.5"
+                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5"
                                 >
-                                  <Zap className="h-3 w-3 text-[#111110]" />
+                                  <Zap className="h-3 w-3 text-[var(--text-primary)]" />
                                   TTFT {res.ttftMs} MS
                                 </span>
                               )}
                               {res.totalMs !== null && (
                                 <span
                                   title="Total Latency"
-                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-1.5 py-0.5"
+                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5"
                                 >
-                                  <Clock className="h-3 w-3 text-[#5C5A54]" />
+                                  <Clock className="h-3 w-3 text-[var(--text-secondary)]" />
                                   {res.totalMs} MS
                                 </span>
                               )}
@@ -1067,11 +1070,11 @@ export function BattleArenaPage() {
                                   onClick={() =>
                                     void handleCopyOutput(copyToken, res.output)
                                   }
-                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] px-1.5 py-0.5 text-[10px] text-[#111110] transition-colors hover:bg-[#E6E1D6]"
+                                  className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]"
                                 >
                                   {isCopied ? (
                                     <>
-                                      <Check className="h-2.5 w-2.5 text-[#2D5A43]" />
+                                      <Check className="h-2.5 w-2.5 text-[var(--accent-sage)]" />
                                       COPIED
                                     </>
                                   ) : (
@@ -1091,8 +1094,8 @@ export function BattleArenaPage() {
                                   }
                                   className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                                     isWinner
-                                      ? "border-[#2D5A43] bg-[#EAF0EC] text-[#2D5A43]"
-                                      : "border-[#DAD6CC] bg-[#FAF9F5] text-[#111110] hover:border-[#111110] hover:bg-[#E6E1D6]"
+                                      ? "border-[var(--accent-sage)] bg-[var(--accent-sage-tint)] text-[var(--accent-sage)]"
+                                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                                   }`}
                                 >
                                   <Trophy className="h-2.5 w-2.5" />
@@ -1104,7 +1107,7 @@ export function BattleArenaPage() {
                                 <button
                                   type="button"
                                   onClick={() => stopLane(res.laneId)}
-                                  className="inline-flex items-center gap-1 rounded-[2px] bg-[#A63A2B] px-2 py-0.5 text-[10px] font-semibold text-[#FAF9F5] hover:bg-[#8E3023]"
+                                  className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--accent-error)] px-2 py-0.5 text-[10px] font-semibold text-[#FAF9F5] hover:opacity-90"
                                 >
                                   <Square className="h-2.5 w-2.5 fill-current" />
                                   STOP
@@ -1114,7 +1117,7 @@ export function BattleArenaPage() {
                           </div>
 
                           {res.recoveredFrom && (
-                            <div className="mb-2.5 inline-flex items-center gap-1 self-start rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-2 py-0.5 font-mono text-[10px] text-[#5C5A54]">
+                            <div className="mb-2.5 inline-flex items-center gap-1 self-start rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                               <RefreshCcw className="h-2.5 w-2.5" />
                               Recovered: {res.recoveredFrom} -&gt; {res.modelId}{" "}
                               ({res.recoveryReason})
@@ -1124,7 +1127,7 @@ export function BattleArenaPage() {
                           {res.error ? (
                             <div
                               role="alert"
-                              className="flex items-start gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3 text-xs text-[#A63A2B]"
+                              className="flex items-start gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3 text-xs text-[var(--accent-error)]"
                             >
                               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                               <span>{res.error}</span>
@@ -1134,7 +1137,7 @@ export function BattleArenaPage() {
                           ) : res.isStreaming ? (
                             <TypingIndicator label="Streaming response..." />
                           ) : (
-                            <p className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#8A847A]">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
                               Stream stopped before output.
                             </p>
                           )}
@@ -1150,7 +1153,7 @@ export function BattleArenaPage() {
           {voiceError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-[2px] border border-[#A63A2B]/40 bg-[#A63A2B]/10 p-3 text-xs text-[#A63A2B]"
+              className="flex items-start gap-2 rounded-[2px] border border-[var(--accent-error)]/40 bg-[var(--accent-error)]/10 p-3 text-xs text-[var(--accent-error)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{voiceError}</span>
@@ -1162,9 +1165,9 @@ export function BattleArenaPage() {
       </main>
 
       {/* Shared Arena Composer */}
-      <footer className="border-t border-[#DAD6CC] bg-[#F5F3EE] px-4 py-3 sm:px-6">
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 sm:px-6">
         <div className="mx-auto max-w-4xl">
-          <div className="flex items-end gap-2 rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-2 shadow-[0_1px_3px_rgba(17,17,16,0.05)] transition-colors duration-150 focus-within:border-[#111110]">
+          <div className="flex items-end gap-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-float)] transition-colors duration-150 focus-within:border-[var(--text-primary)]">
             <textarea
               ref={textareaRef}
               rows={1}
@@ -1172,7 +1175,7 @@ export function BattleArenaPage() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={`Send a prompt to all ${lanes.length} models simultaneously... (Enter to send, Shift+Enter for newline)`}
-              className="max-h-40 flex-1 resize-none bg-transparent px-2.5 py-1 text-[15px] leading-snug text-[#111110] placeholder:text-[#8A847A] focus:outline-none"
+              className="max-h-40 flex-1 resize-none bg-transparent px-2.5 py-1 text-[15px] leading-snug text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
 
             <button
@@ -1191,8 +1194,8 @@ export function BattleArenaPage() {
               }
               className={`relative inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-[2px] border px-2 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40 ${
                 isListening
-                  ? "border-[#B84A32] bg-[#FAF9F5] text-[#B84A32]"
-                  : "border-[#DAD6CC] bg-[#EFECE5] text-[#5C5A54] hover:border-[#111110] hover:text-[#111110]"
+                  ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] text-[var(--accent-terracotta)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-rail)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {isListening ? (

@@ -53,7 +53,7 @@ function CodeBlock({
   };
 
   return (
-    <div className="my-3.5 overflow-hidden rounded-[2px] border border-[#111110] bg-[#141413] text-[#FAF9F5]">
+    <div className="my-3.5 overflow-hidden rounded-[2px] border border-[#2E2C28] bg-[#141413] text-[#FAF9F5]">
       <div className="flex items-center justify-between border-b border-[#2A2926] bg-[#1C1C1A] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#B8B3A8]">
         <span>{language}</span>
         <button
@@ -100,7 +100,7 @@ const markdownComponents: Components = {
       );
     }
     return (
-      <pre className="my-3.5 overflow-x-auto rounded-[2px] border border-[#111110] bg-[#141413] p-3.5 font-mono text-xs text-[#FAF9F5]">
+      <pre className="my-3.5 overflow-x-auto rounded-[2px] border border-[#2E2C28] bg-[#141413] p-3.5 font-mono text-xs text-[#FAF9F5]">
         {children}
       </pre>
     );
@@ -118,7 +118,7 @@ const markdownComponents: Components = {
     }
     return (
       <code
-        className="rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[0.85em] text-[#111110]"
+        className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--text-primary)]"
         {...props}
       >
         {children}
@@ -127,7 +127,7 @@ const markdownComponents: Components = {
   },
   table({ children }) {
     return (
-      <div className="my-3.5 overflow-x-auto rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5]">
+      <div className="my-3.5 overflow-x-auto rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <table className="w-full border-collapse text-left text-xs">
           {children}
         </table>
@@ -136,7 +136,7 @@ const markdownComponents: Components = {
   },
   thead({ children }) {
     return (
-      <thead className="border-b border-[#DAD6CC] bg-[#EFECE5] font-mono text-[11px] uppercase tracking-[0.04em] text-[#111110]">
+      <thead className="border-b border-[var(--border-hairline)] bg-[var(--bg-rail)] font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--text-primary)]">
         {children}
       </thead>
     );
@@ -146,7 +146,7 @@ const markdownComponents: Components = {
   },
   td({ children }) {
     return (
-      <td className="border-t border-[#DAD6CC] px-3.5 py-2.5 text-[#5C5A54]">
+      <td className="border-t border-[var(--border-hairline)] px-3.5 py-2.5 text-[var(--text-secondary)]">
         {children}
       </td>
     );
@@ -157,7 +157,7 @@ const markdownComponents: Components = {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-[#111110] underline decoration-[#B8B3A8] underline-offset-2 transition-colors duration-150 hover:decoration-[#111110]"
+        className="font-medium text-[var(--text-primary)] underline decoration-[var(--bracket-mark)] underline-offset-2 transition-colors duration-150 hover:decoration-[var(--text-primary)]"
       >
         {children}
       </a>
@@ -165,21 +165,21 @@ const markdownComponents: Components = {
   },
   h1({ children }) {
     return (
-      <h1 className="mt-5 mb-2 font-serif text-2xl leading-[1.12] tracking-[-0.02em] text-[#111110] first:mt-0">
+      <h1 className="mt-5 mb-2 font-serif text-2xl leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)] first:mt-0">
         {children}
       </h1>
     );
   },
   h2({ children }) {
     return (
-      <h2 className="mt-4 mb-2 font-serif text-xl leading-[1.15] tracking-[-0.015em] text-[#111110] first:mt-0">
+      <h2 className="mt-4 mb-2 font-serif text-xl leading-[1.15] tracking-[-0.015em] text-[var(--text-primary)] first:mt-0">
         {children}
       </h2>
     );
   },
   h3({ children }) {
     return (
-      <h3 className="mt-3.5 mb-1.5 text-[15px] font-semibold text-[#111110] first:mt-0">
+      <h3 className="mt-3.5 mb-1.5 text-[15px] font-semibold text-[var(--text-primary)] first:mt-0">
         {children}
       </h3>
     );
@@ -191,21 +191,21 @@ const markdownComponents: Components = {
   },
   ul({ children }) {
     return (
-      <ul className="my-2.5 list-disc space-y-1.5 pl-5 text-[#111110]">
+      <ul className="my-2.5 list-disc space-y-1.5 pl-5 text-[var(--text-primary)]">
         {children}
       </ul>
     );
   },
   ol({ children }) {
     return (
-      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-[#111110]">
+      <ol className="my-2.5 list-decimal space-y-1.5 pl-5 text-[var(--text-primary)]">
         {children}
       </ol>
     );
   },
   blockquote({ children }) {
     return (
-      <blockquote className="my-3.5 border-l-2 border-[#111110] bg-[#EFECE5]/70 py-1.5 pl-3.5 pr-2 text-[#5C5A54] italic">
+      <blockquote className="my-3.5 border-l-2 border-[var(--text-primary)] bg-[var(--bg-rail)]/70 py-1.5 pl-3.5 pr-2 text-[var(--text-secondary)] italic">
         {children}
       </blockquote>
     );
@@ -218,7 +218,7 @@ export const MarkdownMessage = memo(function MarkdownMessage({
   content: string;
 }) {
   return (
-    <div className="break-words text-[15px] leading-[1.65] text-[#111110]">
+    <div className="break-words text-[15px] leading-[1.65] text-[var(--text-primary)]">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}

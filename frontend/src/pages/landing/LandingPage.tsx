@@ -1,11 +1,14 @@
 import {
   ArrowRight,
+  BookOpen,
   Check,
+  Columns2,
   Cpu,
   FileText,
   Globe,
   Mic,
   ShieldCheck,
+  Zap,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
@@ -44,27 +47,45 @@ const HERO_METRICS = [
 const FEATURE_CARDS = [
   {
     icon: Globe,
+    eyebrow: "MULTI-MODEL CHAT",
     title: "Multi-Model AI",
     description:
       "Switch between OpenRouter, Gemini, Groq, Mistral, NVIDIA, and Cohere in one workspace without losing your chat.",
   },
   {
     icon: Cpu,
+    eyebrow: "LOCAL EXECUTION",
     title: "Local AI",
     description:
       "Run Ollama models directly on your computer for fast, private conversations—even when you are offline.",
   },
   {
     icon: FileText,
+    eyebrow: "DOCUMENT RAG",
     title: "Document Chat",
     description:
       "Upload PDFs, Word docs, spreadsheets, or text files and ask questions with clear source links in replies.",
   },
   {
     icon: Mic,
+    eyebrow: "VOICE INPUT",
     title: "Voice Interaction",
     description:
       "Click the microphone to speak your prompt aloud instead of typing, right inside the chat bar.",
+  },
+  {
+    icon: Columns2,
+    eyebrow: "ARENA · SIDE-BY-SIDE",
+    title: "Multi-Model Arena",
+    description:
+      "Run two or more models side-by-side on the exact same prompt—compare response speed, reasoning depth, and output quality across cloud and local Ollama models in real time.",
+  },
+  {
+    icon: Zap,
+    eyebrow: "POWER MODE · BYOK",
+    title: "Bring Your Own API Keys",
+    description:
+      "OmniChat works free out of the box. Optionally connect your own free API keys from Groq, Google AI Studio, OpenRouter, Mistral AI, NVIDIA NIM, or Cohere for higher rate limits and extra frontier models—protected with AES-GCM encryption and never shown in plain text.",
   },
 ] as const;
 
@@ -113,7 +134,7 @@ export function LandingPage() {
     ({ "--motion-delay": `${delayMs}ms` }) as CSSProperties;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F3EE] text-[#111110]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Section 1 — Sticky Navbar */}
       <LandingNavbar />
 
@@ -121,7 +142,7 @@ export function LandingPage() {
         {/* Screen 1 — Hero + Metric Strip */}
         <section
           ref={heroRef}
-          className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden bg-[#F5F3EE] py-12 lg:py-16"
+          className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] py-12 lg:py-16"
         >
           {/* Scaled subtle concentric arch backdrop */}
           <svg
@@ -136,7 +157,7 @@ export function LandingPage() {
               cx="720"
               cy="680"
               r="280"
-              stroke="#DAD6CC"
+              stroke="var(--border-hairline)"
               strokeWidth="1"
               strokeDasharray="18 12"
               className="animate-arch-drift"
@@ -145,7 +166,7 @@ export function LandingPage() {
               cx="720"
               cy="680"
               r="440"
-              stroke="#DAD6CC"
+              stroke="var(--border-hairline)"
               strokeWidth="1"
               strokeDasharray="24 14"
               className="animate-arch-drift"
@@ -155,7 +176,7 @@ export function LandingPage() {
               cx="720"
               cy="680"
               r="600"
-              stroke="#DAD6CC"
+              stroke="var(--border-hairline)"
               strokeWidth="1"
               strokeDasharray="30 16"
               className="animate-arch-drift"
@@ -166,7 +187,7 @@ export function LandingPage() {
               y1="0"
               x2="720"
               y2="680"
-              stroke="#DAD6CC"
+              stroke="var(--border-hairline)"
               strokeWidth="1"
               strokeDasharray="4 4"
             />
@@ -183,14 +204,14 @@ export function LandingPage() {
                 className="px-3 py-1 text-xs sm:text-[13px] tracking-[0.14em]"
               >
                 <span
-                  className="h-1.5 w-1.5 rounded-[1px] bg-[#B84A32]"
+                  className="h-1.5 w-1.5 rounded-[1px] bg-[var(--accent-terracotta)]"
                   aria-hidden="true"
                 />
-                Free &amp; Open Source · Local or Cloud AI
+                Free &amp; Open Source · Multi-Model AI Workspace · Local or Cloud AI 
               </Badge>
             </div>
 
-            <h1 className="mx-auto max-w-5xl font-serif text-5xl leading-[1.03] tracking-[-0.025em] text-[#111110] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+            <h1 className="mx-auto max-w-5xl font-serif text-5xl leading-[1.03] tracking-[-0.025em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
               <span
                 className="inline-block animate-editorial-up"
                 style={motionDelay(70)}
@@ -206,17 +227,17 @@ export function LandingPage() {
             </h1>
 
             <div
-              className="mx-auto mt-6 h-[2px] w-14 bg-[#B84A32] animate-editorial-up"
+              className="mx-auto mt-6 h-[2px] w-14 bg-[var(--accent-terracotta)] animate-editorial-up"
               style={motionDelay(175)}
               aria-hidden="true"
             />
 
             <p
-              className="mx-auto mt-7 max-w-2xl text-lg leading-[1.6] text-[#5C5A54] sm:text-xl lg:text-[21px] animate-editorial-up"
+              className="mx-auto mt-7 max-w-2xl text-lg leading-[1.6] text-[var(--text-secondary)] sm:text-xl lg:text-[21px] animate-editorial-up"
               style={motionDelay(210)}
             >
               Chat with your favourite AI models, manage documents, and switch
-              between local and cloud AI — all in one place.
+              between local AI and cloud AI — all in one place.
             </p>
 
             <div
@@ -246,6 +267,18 @@ export function LandingPage() {
               >
                 Open Workspace
               </Link>
+
+              <Link
+                to="/guide"
+                className={buttonClasses({
+                  variant: "secondary",
+                  size: "lg",
+                  className: "px-6 py-3.5 text-[13px] tracking-wider",
+                })}
+              >
+                <BookOpen className="h-4 w-4" />
+                Complete Guide
+              </Link>
             </div>
           </div>
 
@@ -256,15 +289,15 @@ export function LandingPage() {
                 <div
                   key={metric.label}
                   style={motionDelay(320 + idx * 55)}
-                  className="corner-brackets animate-editorial-up rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-6 transition-colors duration-150 hover:border-[#111110]"
+                  className="corner-brackets animate-editorial-up rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition-colors duration-150 hover:border-[var(--text-primary)]"
                 >
-                  <div className="font-mono text-3xl font-medium tracking-[-0.02em] text-[#111110] sm:text-4xl lg:text-5xl">
+                  <div className="font-mono text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
                     {metric.value}
                   </div>
-                  <div className="mt-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#111110] sm:text-[13px]">
+                  <div className="mt-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--text-primary)] sm:text-[13px]">
                     {metric.label}
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#5C5A54]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {metric.detail}
                   </p>
                 </div>
@@ -273,12 +306,12 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* Screen 2 — Features (4 Core Cards) */}
+        {/* Screen 2 — Features (6 Balanced Cards) */}
         <section
           id="features"
           ref={featuresRef}
           aria-labelledby="features-heading"
-          className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-y border-[#DAD6CC] bg-[#EFECE5] py-16 lg:py-24"
+          className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-y border-[var(--border-hairline)] bg-[var(--bg-rail)] py-16 lg:py-24"
         >
           <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
             <div
@@ -286,22 +319,23 @@ export function LandingPage() {
                 featuresInView ? "animate-editorial-up" : "opacity-0"
               }`}
             >
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8A847A] sm:text-[13px]">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] sm:text-[13px]">
                 Features
               </p>
               <h2
                 id="features-heading"
-                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#111110] sm:text-5xl lg:text-6xl"
+                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
               >
                 Everything you need in one workspace.
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[#5C5A54] sm:text-lg lg:text-[19px]">
-                All the tools you need to chat, upload documents, and work with
-                local or cloud AI without jumping between apps.
+              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)] sm:text-lg lg:text-[19px]">
+                All the tools you need to chat, upload documents, compare
+                models, and work with local or cloud AI without jumping between
+                apps.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {FEATURE_CARDS.map((feature, idx) => {
                 const Icon = feature.icon;
                 return (
@@ -310,18 +344,21 @@ export function LandingPage() {
                     style={
                       featuresInView ? motionDelay(70 + idx * 55) : undefined
                     }
-                    className={`flex flex-col justify-between rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-7 transition-[border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#111110] lg:p-10 ${
+                    className={`flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 transition-[border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[var(--text-primary)] lg:p-9 ${
                       featuresInView ? "animate-editorial-up" : "opacity-0"
                     }`}
                   >
                     <div>
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#DAD6CC] bg-[#EFECE5] text-[#111110]">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-rail)] text-[var(--text-primary)]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <h3 className="mt-6 font-serif text-2xl text-[#111110] sm:text-3xl">
+                      <p className="mt-5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                        {feature.eyebrow}
+                      </p>
+                      <h3 className="mt-2 font-serif text-2xl text-[var(--text-primary)] sm:text-3xl">
                         {feature.title}
                       </h3>
-                      <p className="mt-3 text-[15px] leading-[1.65] text-[#5C5A54] sm:text-base lg:text-[17px]">
+                      <p className="mt-3 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
                         {feature.description}
                       </p>
                     </div>
@@ -345,16 +382,16 @@ export function LandingPage() {
                 stepsInView ? "animate-editorial-up" : "opacity-0"
               }`}
             >
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8A847A] sm:text-[13px]">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] sm:text-[13px]">
                 How It Works
               </p>
               <h2
                 id="how-it-works-heading"
-                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#111110] sm:text-5xl lg:text-6xl"
+                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
               >
                 Start chatting in three simple steps.
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[#5C5A54] sm:text-lg lg:text-[19px]">
+              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)] sm:text-lg lg:text-[19px]">
                 Pick a model, bring your files or speak your question, and keep
                 every answer organized in one place.
               </p>
@@ -365,18 +402,18 @@ export function LandingPage() {
                 <div
                   key={item.step}
                   style={stepsInView ? motionDelay(70 + idx * 65) : undefined}
-                  className={`corner-brackets relative flex flex-col justify-between rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] p-7 lg:p-10 ${
+                  className={`corner-brackets relative flex flex-col justify-between rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 lg:p-10 ${
                     stepsInView ? "animate-editorial-up" : "opacity-0"
                   }`}
                 >
                   <div>
-                    <span className="inline-block font-mono text-xs font-semibold tracking-[0.14em] text-[#B84A32] sm:text-[13px]">
+                    <span className="inline-block font-mono text-xs font-semibold tracking-[0.14em] text-[var(--accent-terracotta)] sm:text-[13px]">
                       {item.step}
                     </span>
-                    <h3 className="mt-4 font-serif text-2xl leading-[1.15] text-[#111110] sm:text-3xl">
+                    <h3 className="mt-4 font-serif text-2xl leading-[1.15] text-[var(--text-primary)] sm:text-3xl">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-[15px] leading-[1.65] text-[#5C5A54] sm:text-base lg:text-[17px]">
+                    <p className="mt-3 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
                       {item.description}
                     </p>
                   </div>
@@ -391,7 +428,7 @@ export function LandingPage() {
           id="privacy"
           ref={privacyRef}
           aria-labelledby="privacy-heading"
-          className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-t border-[#DAD6CC] bg-[#EFECE5] py-16 lg:py-24"
+          className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-t border-[var(--border-hairline)] bg-[var(--bg-rail)] py-16 lg:py-24"
         >
           <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
             <div
@@ -399,16 +436,16 @@ export function LandingPage() {
                 privacyInView ? "animate-editorial-up" : "opacity-0"
               }`}
             >
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8A847A] sm:text-[13px]">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] sm:text-[13px]">
                 Privacy &amp; Free Access
               </p>
               <h2
                 id="privacy-heading"
-                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#111110] sm:text-5xl lg:text-6xl"
+                className="mt-3 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
               >
                 Clear control over your chats and cost.
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[#5C5A54] sm:text-lg lg:text-[19px]">
+              <p className="mt-4 max-w-2xl text-base leading-[1.6] text-[var(--text-secondary)] sm:text-lg lg:text-[19px]">
                 Decide whether chats stay only in your browser or sync across
                 devices—with zero mandatory subscriptions.
               </p>
@@ -416,24 +453,24 @@ export function LandingPage() {
 
             <div
               style={privacyInView ? motionDelay(80) : undefined}
-              className={`mt-12 grid divide-y divide-[#DAD6CC] rounded-[2px] border border-[#DAD6CC] bg-[#FAF9F5] lg:grid-cols-12 lg:divide-x lg:divide-y-0 ${
+              className={`mt-12 grid divide-y divide-[var(--border-hairline)] rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:grid-cols-12 lg:divide-x lg:divide-y-0 ${
                 privacyInView ? "animate-editorial-up" : "opacity-0"
               }`}
             >
               {/* Privacy & Storage Controls */}
               <div className="p-8 lg:col-span-7 lg:p-12">
-                <div className="flex items-center gap-3 border-b border-[#DAD6CC] pb-5">
-                  <ShieldCheck className="h-5 w-5 text-[#2D5A43]" />
-                  <h3 className="font-serif text-2xl text-[#111110] sm:text-3xl">
+                <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] pb-5">
+                  <ShieldCheck className="h-5 w-5 text-[var(--accent-sage)]" />
+                  <h3 className="font-serif text-2xl text-[var(--text-primary)] sm:text-3xl">
                     Your data, your choice
                   </h3>
                 </div>
 
-                <ul className="mt-6 space-y-4 text-[15px] leading-[1.65] text-[#5C5A54] sm:text-base lg:text-[17px]">
+                <ul className="mt-6 space-y-4 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
                   <li className="flex items-start gap-3">
-                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
                     <span>
-                      <strong className="font-semibold text-[#111110]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
                         Local AI runs on your computer:
                       </strong>{" "}
                       Ollama models connect directly from your browser to your
@@ -441,9 +478,9 @@ export function LandingPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
                     <span>
-                      <strong className="font-semibold text-[#111110]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
                         Cloud AI uses your chosen provider:
                       </strong>{" "}
                       Cloud chats connect to the external AI provider you select
@@ -452,9 +489,9 @@ export function LandingPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#2D5A43]" />
+                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]" />
                     <span>
-                      <strong className="font-semibold text-[#111110]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
                         Synced or Local-Only chats:
                       </strong>{" "}
                       Save conversations privately to your account across
@@ -466,30 +503,30 @@ export function LandingPage() {
               </div>
 
               {/* Free Access & Own API Keys */}
-              <div className="flex flex-col justify-between bg-[#F5F3EE]/60 p-8 lg:col-span-5 lg:p-12">
+              <div className="flex flex-col justify-between bg-[var(--bg-canvas)]/60 p-8 lg:col-span-5 lg:p-12">
                 <div>
-                  <div className="flex items-start justify-between gap-3 border-b border-[#DAD6CC] pb-5">
+                  <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-5">
                     <div>
-                      <h3 className="font-serif text-2xl text-[#111110] sm:text-3xl">
+                      <h3 className="font-serif text-2xl text-[var(--text-primary)] sm:text-3xl">
                         Free &amp; Open Source
                       </h3>
-                      <p className="mt-1.5 text-sm text-[#5C5A54]">
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                         No mandatory subscription
                       </p>
                     </div>
-                    <span className="font-serif text-4xl leading-none text-[#111110] sm:text-5xl">
+                    <span className="font-serif text-4xl leading-none text-[var(--text-primary)] sm:text-5xl">
                       ₹0
                     </span>
                   </div>
 
-                  <p className="mt-6 text-[15px] leading-[1.65] text-[#5C5A54] sm:text-base lg:text-[17px]">
+                  <p className="mt-6 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
                     Start using OmniChat for free with zero paywalls. Optionally
                     add your own provider API keys anytime inside Power Mode
                     (stored encrypted), or run local models at no cost.
                   </p>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DAD6CC] pt-6">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6">
                   <Link
                     to={session ? "/chat" : "/register"}
                     className={buttonClasses({
