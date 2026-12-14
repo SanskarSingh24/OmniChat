@@ -14,6 +14,7 @@ import { ChatPage } from "@/pages/chat/ChatPage";
 import { DashboardPage } from "@/pages/dashboard/DashboardPage";
 import { DocumentsPage } from "@/pages/documents/DocumentsPage";
 import { GuidePage } from "@/pages/GuidePage";
+import { PrivacyPolicy } from "@/pages/PrivacyPolicy";
 import { LandingPage } from "@/pages/landing/LandingPage";
 import { OnboardingPage } from "@/pages/onboarding/OnboardingPage";
 
@@ -25,6 +26,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/guide" element={<GuidePage />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/auth/callback" element={<AuthCallbackPage />} />

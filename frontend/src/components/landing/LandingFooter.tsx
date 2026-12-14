@@ -94,6 +94,14 @@ export function LandingFooter() {
               </li>
               <li>
                 <Link
+                  to="/privacy"
+                  className="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/chat"
                   className="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 >
@@ -138,7 +146,16 @@ export function LandingFooter() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>&copy; {currentYear} OmniChat</span>
             <span className="text-[var(--text-muted)]">·</span>
+            <span>Operated by Sanskar&apos;s Org.</span>
+            <span className="text-[var(--text-muted)]">·</span>
             <span>Apache 2.0 Open-Source License</span>
+            <span className="text-[var(--text-muted)]">·</span>
+            <Link
+              to="/privacy"
+              className="text-[var(--text-secondary)] underline decoration-[var(--bracket-mark)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:decoration-[var(--text-primary)]"
+            >
+              Privacy Policy
+            </Link>
           </div>
 
           <button

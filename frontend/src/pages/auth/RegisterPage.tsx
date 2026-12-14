@@ -384,6 +384,15 @@ export function RegisterPage() {
                 Sign in
               </Link>
             </p>
+
+            <p className="mt-2.5 text-center font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              <Link
+                to="/privacy"
+                className="underline decoration-[var(--bracket-mark)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:decoration-[var(--text-primary)]"
+              >
+                Privacy Policy
+              </Link>
+            </p>
           </>
         )}
       </div>
