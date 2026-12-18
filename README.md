@@ -7,7 +7,7 @@
 <!-- OmniChat Logo -->
 <p align="center">
   <a href="https://omnichat-studio.vercel.app">
-    <img src="./docs/assets/omnichat-logo-under-1mb.jpg" alt="OmniChat Logo" width="220" />
+    <img src="docs/assets/omnichat-logo-under-1mb.jpg" alt="OmniChat Logo" width="220" />
   </a>
 </p>
 
@@ -81,12 +81,12 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="./docs/cards/hybrid-ai.svg" alt="Local and Cloud AI Card" width="440"/></td>
-    <td align="center"><img src="./docs/cards/arena.svg" alt="Arena Mode Card" width="440"/></td>
+    <td align="center"><img src="docs/cards/hybrid-ai.svg" alt="Local and Cloud AI Card" width="440"/></td>
+    <td align="center"><img src="docs/cards/arena.svg" alt="Arena Mode Card" width="440"/></td>
   </tr>
   <tr>
-    <td align="center"><img src="./docs/cards/power-mode.svg" alt="Power Mode BYOK Card" width="440"/></td>
-    <td align="center"><img src="./docs/cards/multimodal.svg" alt="Multimodal RAG Card" width="440"/></td>
+    <td align="center"><img src="docs/cards/power-mode.svg" alt="Power Mode BYOK Card" width="440"/></td>
+    <td align="center"><img src="docs/cards/multimodal.svg" alt="Multimodal RAG Card" width="440"/></td>
   </tr>
 </table>
 
@@ -241,11 +241,18 @@ OmniChat/
 ├── docs/
 │   ├── assets/
 │   │   └── omnichat-logo-under-1mb.jpg    # OmniChat logo displayed in README hero
-│   └── cards/                             # Animated purple-bordered SVG capability cards
-│       ├── hybrid-ai.svg
-│       ├── arena.svg
-│       ├── power-mode.svg
-│       └── multimodal.svg
+│   ├── cards/                             # Animated purple-bordered SVG capability cards
+│   │   ├── hybrid-ai.svg
+│   │   ├── arena.svg
+│   │   ├── power-mode.svg
+│   │   └── multimodal.svg
+│   ├── api.md                             # API endpoints & streaming contract
+│   ├── architecture.md                    # System architecture & request flow
+│   ├── database.md                        # PostgreSQL & pgvector schema notes
+│   ├── deployment.md                      # Vercel & Supabase deployment guide
+│   ├── model-recovery.md                  # Rate-limit & fallback recovery guide
+│   ├── onboarding.md                      # Local Ollama & workspace setup
+│   └── security.md                        # Encryption & RLS security overview
 ├── frontend/                              # Vite + React + TypeScript application
 │   ├── public/                            # Static assets & Search Console verification file
 │   └── src/

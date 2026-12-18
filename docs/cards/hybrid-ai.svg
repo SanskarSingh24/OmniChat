@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="168" viewBox="0 0 440 168" fill="none">
+  <defs>
+    <linearGradient id="borderGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8957e5"/>
+      <stop offset="50%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="shimmer1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8957e5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip1">
+      <rect x="1" y="1" width="438" height="166" rx="10"/>
+    </clipPath>
+    <style>
+      .title { font: 700 16px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }
+      .pill { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+      .desc { font: 400 13px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .meta { font: 500 11.5px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
+      .glow { animation: glow 3.6s ease-in-out infinite; }
+      .sweep { animation: sweep 4.2s linear infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.45; } }
+      @keyframes glow { 0%, 100% { opacity: 0.28; } 50% { opacity: 0.72; } }
+      @keyframes sweep { 0% { transform: translateX(-180px); } 100% { transform: translateX(460px); } }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="438" height="166" rx="10" fill="#0d1117"/>
+  <rect class="glow" x="1.5" y="1.5" width="437" height="165" rx="10" stroke="#8957e5" stroke-width="3"/>
+  <rect x="1" y="1" width="438" height="166" rx="10" stroke="url(#borderGrad1)" stroke-width="1.3"/>
+  <g clip-path="url(#clip1)">
+    <rect class="sweep" x="0" y="0" width="160" height="2.5" fill="url(#shimmer1)"/>
+  </g>
+
+  <path d="M22 23.5a2 2 0 0 1 2-2h11a1.5 1.5 0 0 1 0 3H24a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h11v-11h-11" stroke="#8b949e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="34" class="title">local-and-cloud</text>
+
+  <rect x="334" y="18" width="84" height="22" rx="11" fill="#161b22" stroke="#30363d"/>
+  <text x="376" y="33" text-anchor="middle" class="pill">7 Engines</text>
+
+  <text x="22" y="68" class="desc">Switch mid-thread between offline Ollama (:11434)</text>
+  <text x="22" y="88" class="desc">and 6 cloud AI providers &#8212; keep chatting when a</text>
+  <text x="22" y="108" class="desc">single provider hits rate limits or credit walls.</text>
+
+  <line x1="22" y1="128" x2="418" y2="128" stroke="#21262d" stroke-width="1"/>
+  <circle class="pulse" cx="27" cy="146" r="4" fill="#22c55e"/>
+  <text x="37" y="150" class="meta">Ollama</text>
+  <circle cx="96" cy="146" r="3.5" fill="#8957e5"/>
+  <text x="106" y="150" class="meta">Gemini &#183; Groq &#183; Mistral &#183; NIM &#183; Cohere &#183; OR</text>
+</svg>
