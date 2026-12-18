@@ -1,192 +1,177 @@
-# OmniChat — Every Model. One Workspace.
+<div align="left">
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-111110.svg)](./LICENSE)
+# OmniChat
 
-**OmniChat** is an open-source, unified multi-model AI hub combining cloud providers (**Groq**, **Google Gemini**, **OpenRouter**, **NVIDIA NIM**, **Cohere**, and **Mistral AI**) with direct browser-to-Ollama local inference—built with zero subscriptions, zero paywalls, and strict local privacy.
+**A multimodal local & cloud AI workspace built so your workflow doesn't stop at a single provider's credit wall.**
 
----
+[Live App](https://omnichat-studio.vercel.app) · [Privacy Policy](https://omnichat-studio.vercel.app/privacy) · [Contact](mailto:baghelsanskarsingh43@gmail.com)
 
-## Key Features
-
-- **Single-Row Chat Workspace (`/chat`):** Stream real-time Cloud SSE or direct browser-to-Ollama responses from a compact Gemini-style composer featuring an inline upward model selector (`UnifiedModelSelector`), Web Speech voice dictation (`VoiceWaveform`), and zero silent local-to-cloud fallback.
-- **Document RAG & Unified Library (`/documents` & Chat Modal):** Drag-and-drop or browse PDF, DOCX, CSV, and TXT files (up to 50 MB) straight to private Supabase Storage, index 768-dim chunks in `pgvector`, inspect inline `[1]` source citations across both Cloud and Local Ollama chats, and browse uploaded docs + generated code outputs in **Library**.
-- **Dynamic N-Model Battle Arena (`/arena`):** Compare 2 to N local or cloud models side by side in parallel (`Promise.allSettled`) with per-lane TTFT/total latency telemetry, responsive multi-column or horizontal scroll view, and winner selection.
-- **Workspace Productivity & Governance:** Projects, Pinned & Searchable Conversations, Synced vs. Local-Only Privacy modes, Prompt Library, Custom Assistants, personal Usage Analytics (`/dashboard`), Role-Gated Admin Console (`/admin`), and Power Mode (AES-256-GCM encrypted BYOK keys).
-- **Editorial Swiss UI & Motion System:** Warm beige/black/white design tokens (`#F5F3EE`, `#EFECE5`, `#FAF9F5`, `#111110`, `#B84A32` terracotta micro-accents, `#2D5A43` sage status) with GPU-composited transitions and `prefers-reduced-motion` support.
+</div>
 
 ---
 
-## Tech Stack & Monorepo Structure
+## Overview
 
-| Layer | Technology |
-| --- | --- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4 (`frontend/`) |
-| **Backend** | Python 3.12 FastAPI modular monolith (`backend/`) |
-| **Serverless Entry** | Vercel ASGI wrapper & monorepo config (`api/index.py`, `vercel.json`) |
-| **Database, Auth, Storage & Vectors** | Supabase (PostgreSQL, Auth JWKS/JWT, Storage, `pgvector`) |
-| **Local Inference** | Direct browser-to-Ollama (`http://localhost:11434`) |
-| **Cloud Inference** | OpenRouter, Google Gemini, Groq, Mistral AI, NVIDIA NIM, Cohere (SSE) |
+Working across modern LLMs usually means juggling half a dozen studio tabs, losing context when switching models, and hitting sudden rate limits or exhausted free-tier credits mid-session.
+
+**OmniChat** unifies offline local inference (**Ollama**) and **6 cloud AI providers** inside a single Swiss-editorial interface with side-by-side **Arena** comparisons, multimodal **document RAG** and **voice input**, and encrypted **Power Mode (BYOK)** key management.
+
+---
+
+## Core Capabilities
+
+| Capability | What It Does |
+| :--- | :--- |
+| **Local + Cloud AI** | Run offline models locally via **Ollama** alongside 6 cloud providers (**Google Gemini, Groq, Mistral AI, NVIDIA NIM, Cohere, OpenRouter**) from one model selector. |
+| **Uninterrupted Multi-Provider Workflow** | Switch models and providers mid-thread across free-tier cloud APIs and local Ollama fallback, keeping chats moving when one provider hits quota, rate limits, or exhausted credits. |
+| **Arena Mode** | Prompt multiple models simultaneously and compare responses side by side in real time inside a unified layout. |
+| **Power Mode (BYOK)** | Supply your own provider API keys to unlock your personal quotas. Keys are encrypted with **AES-GCM** before database storage, decrypted only in server memory during active inference, and never returned in plaintext to the browser. |
+| **Multimodal Workspace** | Upload documents for RAG-assisted conversations, use voice input, and maintain persistent thread history across sessions and devices. |
+| **Swiss Editorial UI** | Clean typography, hairline borders, and a persistent light/dark theme toggle designed for long reading and coding sessions without visual clutter. |
+
+---
+
+## Supported Providers
+
+| Mode | Provider | Role |
+| :--- | :--- | :--- |
+| **Local** | **Ollama** | Offline, on-device inference (default port `11434`) with no API credits required |
+| **Cloud** | **Google Gemini** | Multimodal reasoning and general-purpose inference |
+| **Cloud** | **Groq** | Low-latency cloud inference |
+| **Cloud** | **Mistral AI** | Open-weight and instruction-tuned cloud models |
+| **Cloud** | **NVIDIA NIM** | Hosted open-model inference endpoints |
+| **Cloud** | **Cohere** | Enterprise text, chat, and retrieval-oriented models |
+| **Cloud** | **OpenRouter** | Unified multi-model routing gateway |
+
+---
+
+## Architecture
+
+```text
+┌────────────────────────────────────────────────────────┐
+│              Browser (React · TypeScript · Vite)       │
+│     Swiss Editorial UI · Arena · Power Mode · /privacy │
+└───────────────────────────┬────────────────────────────┘
+                            │ HTTPS (TLS)
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                   Vercel Deployment                    │
+│   /*  ─────────────►  Frontend SPA (/index.html)       │
+│   /api/(.*)  ──────►  FastAPI (/api/index.py, /api/v1) │
+└───────────────┬────────────────────────┬───────────────┘
+                │                        │
+                ▼                        ▼
+┌──────────────────────────────┐  ┌──────────────────────────┐
+│          Supabase            │  │     Inference Layer      │
+│  · Google & GitHub OAuth 2.0 │  │  · 6 Cloud AI Providers  │
+│  · PostgreSQL + RLS          │  │  · Local Ollama (:11434) │
+│  · AES-GCM Encrypted Keys    │  └──────────────────────────┘
+└──────────────────────────────┘
+```
+
+---
+
+## Repository Structure
 
 ```text
 OmniChat/
 ├── api/
-│   └── index.py               # Vercel serverless FastAPI ASGI entrypoint
-├── backend/
-│   ├── app/
-│   │   ├── ai_engine/         # Unified routing, SSE streaming & recovery
-│   │   ├── api/v1/            # Versioned REST & SSE endpoints
-│   │   ├── auth/              # Supabase JWKS/JWT verification (30s leeway) & RBAC
-│   │   ├── core/              # Settings, CORS regex & logging
-│   │   ├── database/          # User-scoped & service-role Supabase clients
-│   │   ├── providers/         # OpenRouter, Gemini, Groq & OpenAI-compatible adapters
-│   │   ├── rag/               # PDF/DOCX/CSV/TXT parsing, chunking & 768-dim embeddings
-│   │   ├── repositories/      # RLS-scoped data access
-│   │   ├── schemas/           # Pydantic models
-│   │   ├── security/          # AES-256-GCM BYOK encryption & rate limiter
-│   │   └── services/          # Business logic orchestration
-│   ├── tests/                 # Backend automated test suite
-│   └── requirements.txt
-├── frontend/
-│   ├── public/                # Static assets & favicon.svg
-│   ├── src/
-│   │   ├── components/        # Chat, models, landing, settings & UI primitives
-│   │   ├── contexts/          # AuthContext
-│   │   ├── hooks/             # Voice input, document upload, motion & count-up hooks
-│   │   ├── pages/             # Landing, auth, onboarding, chat, arena, docs, dashboard, admin
-│   │   ├── services/          # API, SSE stream, Ollama, Supabase & workspace clients
-│   │   └── types/             # TypeScript domain contracts
-│   └── package.json
-├── supabase/
-│   ├── migrations/            # Ordered PostgreSQL & pgvector migrations (0001–0007)
-│   └── seed.sql               # Provider & model registry seed data
-├── docs/                      # Architecture, DB, API, Security & Deployment docs
-├── .python-version            # Python 3.12 runtime pin
-├── requirements.txt           # Root Python dependencies for Vercel & .venv
-├── start.ps1                  # Windows launcher (.venv -> Backend -> Frontend)
-├── vercel.json                # Unified SPA + /api/* Vercel monorepo routing
-├── CONTRIBUTING.md            # Contributing Guidelines, Code of Conduct & Security Policy
-└── LICENSE                    # Apache License 2.0
+│   └── index.py              # Vercel serverless entrypoint for FastAPI
+├── backend/                  # Python FastAPI backend (/api/v1)
+│   └── .env                  # Local backend environment variables (gitignored)
+├── frontend/                 # Vite + React + TypeScript application
+│   ├── public/               # Static assets & Search Console verification file
+│   └── src/
+│       ├── components/       # OmniChatLogo, ThemeToggle, LandingFooter
+│       └── pages/            # LoginPage, RegisterPage, PrivacyPolicy (/privacy)
+└── vercel.json               # /api/(.*) rewrite + SPA fallback to /index.html
 ```
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Python, FastAPI (`/api/v1`)
+- **Authentication & Database:** Supabase Auth (Google OAuth 2.0, GitHub OAuth 2.0), PostgreSQL with Row-Level Security (RLS)
+- **Local Inference:** Ollama
+- **Security:** AES-GCM symmetric encryption for Power Mode API keys, TLS in transit
+- **Hosting:** Vercel (SPA + Serverless Python Functions)
 
 ---
 
 ## Local Development
 
-Follow these three stages in order (**`.venv` -> `backend` -> `frontend`**).
-
 ### Prerequisites
+- Node.js (LTS) & `npm`
+- Python 3.10+
+- A Supabase project with Google and/or GitHub OAuth configured
+- *(Optional)* [Ollama](https://ollama.com/) installed locally for offline inference on port `11434`
 
-- **Node.js** 20+ and `npm`
-- **Python** 3.12
-- **Supabase** project (with `supabase/migrations/` and `supabase/seed.sql` applied)
-- **Ollama** (optional, for Step 4 local on-device AI)
+### 1. Backend Setup
 
-### Step 1 — Virtual Environment (`.venv` at repo root)
-
-Create and activate the root `.venv`, then install Python dependencies:
-
-```powershell
-# Windows PowerShell (from repo root)
+```bash
+cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 ```
 
-> If PowerShell blocks script execution, run once:
-> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`
+Activate the virtual environment:
 
 ```bash
-# macOS / Linux (from repo root)
-python3 -m venv .venv
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
 source .venv/bin/activate
-pip install -r requirements.txt
 ```
 
-### Step 2 — Backend (FastAPI on port `8000`)
+Install the backend dependencies from your project's requirements file, create `backend/.env`, and configure:
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (keep server-side only)
+- `ENCRYPTION_KEY` — Symmetric key used for AES-GCM encryption of Power Mode API keys
+- Your Supabase project URL / public keys and any default cloud provider API keys required by your environment
 
-1. Copy `backend/.env.example` to `backend/.env` and fill in your required keys (`APP_ENV`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, `FRONTEND_URL`, `CORS_ORIGINS`, plus optional provider fallback keys). Never commit `.env` files.
-2. Start FastAPI from the repo root with `.venv` active:
+Start the FastAPI server locally (via `uvicorn`) against your configured port.
 
-```bash
-uvicorn app.main:app --app-dir backend --reload --port 8000
-```
-
-3. Verify the health endpoint at [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health).
-
-### Step 3 — Frontend (Vite + React on port `5173`)
-
-1. Open a second terminal and navigate to `frontend`:
+### 2. Frontend Setup
 
 ```bash
 cd frontend
-```
-
-2. Copy `frontend/.env.example` to `frontend/.env` (or `frontend/.env.local`) and set:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_API_BASE_URL=http://localhost:8000/api/v1`
-3. Install packages and start the dev server:
-
-```bash
 npm install
 npm run dev
 ```
 
-4. Open the app at [http://localhost:5173](http://localhost:5173).
-
-Verify types and production bundling anytime inside `frontend/`:
+Verify types and production build before pushing:
 
 ```bash
-npm run typecheck
-npm run build
+npm run typecheck   # tsc --noEmit
+npm run build       # tsc -b && vite build
 ```
 
-### Quick Start (Windows PowerShell)
+---
 
-Once `.venv`, `.env` files, and `frontend/node_modules` are in place, launch the entire stack in one command (**`.venv` -> `backend` -> `frontend`**) using `start.ps1`:
+## Security & Privacy
 
-```powershell
-.\start.ps1
-```
+OmniChat is designed around minimal data collection and strict workspace isolation:
 
-This checks and activates `.venv`, starts the FastAPI backend in an `OmniChat Backend` window, waits 2 seconds, and opens the Vite frontend in an `OmniChat Frontend` window.
-
-### Step 4 — Local Ollama (Optional)
-
-If you want to run on-device models alongside cloud models:
-
-1. Install [Ollama](https://ollama.com) and pull a model (for example, `ollama pull llama3.2`).
-2. Allow your browser origin (`http://localhost:5173`) when running `ollama serve` (PowerShell example: `setx OLLAMA_ORIGINS "http://localhost:5173,https://*"` followed by restarting Ollama).
-3. Select **Local AI** during onboarding or in Workspace Settings (`Power Mode` also lets you customize the Ollama URL).
+- **OAuth Scopes:** Requests only basic identity scopes (`openid`, `email`, `profile`) via Google and GitHub OAuth. No access is requested for Gmail, Google Drive, Contacts, or private GitHub repositories.
+- **Row-Level Security (RLS):** PostgreSQL policies isolate threads, comparisons, and settings per authenticated user.
+- **Encrypted BYOK Storage:** Power Mode API keys are encrypted at rest using **AES-GCM**, decrypted strictly in server memory for active inference calls, and never exposed in plaintext to the client.
+- **Minimal Browser Storage:** Uses functional auth tokens and `localStorage` for theme/model preferences only—no advertising cookies or cross-site trackers.
+- **Google API Policy Compliance:** Adherence to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) (including Limited Use requirements) is documented at [`/privacy`](https://omnichat-studio.vercel.app/privacy).
+- **Data Deletion:** Users can delete individual threads and saved keys in-app, revoke OAuth access directly in Google/GitHub account settings, or request full account deletion by emailing `baghelsanskarsingh43@gmail.com`.
 
 ---
 
-## Production Deployment (Vercel Hobby)
+## Deployment
 
-OmniChat deploys as a single **Vercel Hobby** monorepo project (`vercel.json` builds `frontend/dist` and routes `/api/*` to `api/index.py` on Python 3.12):
+OmniChat deploys as a unified frontend + serverless API on **Vercel**:
 
-1. Import the repository into Vercel with **Root Directory** set to `.` (repository root).
-2. Add the required Environment Variables in **Vercel → Project Settings → Environment Variables**:
-   - **Frontend:** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (leave `VITE_API_BASE_URL` unset so production automatically uses relative `/api/v1`).
-   - **Backend:** `APP_ENV` (`production`), `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, `FRONTEND_URL`, `CORS_ORIGINS` (e.g. your deployed domain + `https://*.vercel.app`), plus any optional provider fallback keys.
-3. In **Supabase → Authentication → URL Configuration**, add your production `https://<your-domain>.vercel.app` as **Site URL** and whitelist redirect URLs (`/onboarding`, `/chat`, `/update-password`).
+1. `vercel.json` routes `/api/(.*)` to `/api/index.py` first, then falls back all non-API paths (`/((?!api/).*)`) to `/index.html` so direct visits to `/privacy`, `/login`, and `/register` resolve cleanly.
+2. Add `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, and your Supabase/provider environment variables under **Vercel → Settings → Environment Variables**.
+3. Keep the Google Search Console HTML verification file inside `frontend/public/` so domain ownership stays active for Google Brand Verification.
 
 ---
 
-## Documentation
+## Operated By
 
-- [Architecture Overview](./docs/architecture.md)
-- [Database & Vector Schema](./docs/database.md)
-- [API Reference](./docs/api.md)
-- [Security & BYOK Encryption](./docs/security.md)
-- [Deployment Guide (Vercel Hobby + Supabase Free)](./docs/deployment.md)
-- [User Onboarding & Local Ollama Setup](./docs/onboarding.md)
-- [Model Health & Recovery](./docs/model-recovery.md)
-
----
-
-## Community, Security & License
-
-Please review [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request—it consolidates our **Contributing Guidelines**, **Code of Conduct**, and **Security Policy** in one place.
-
-Licensed under the [Apache License 2.0](./LICENSE).
+**Sanskar's Org.** · [omnichat-studio.vercel.app](https://omnichat-studio.vercel.app) · [baghelsanskarsingh43@gmail.com](mailto:baghelsanskarsingh43@gmail.com)
