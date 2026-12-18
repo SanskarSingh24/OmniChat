@@ -4,6 +4,13 @@
   <img src="https://img.shields.io/badge/SECURITY-AES--GCM_%2B_RLS-3ECF8E?style=flat-square&labelColor=0D1117" alt="Security" />
 </p>
 
+<!-- OmniChat Logo -->
+<p align="center">
+  <a href="https://omnichat-studio.vercel.app">
+    <img src="./docs/assets/omnichat-logo-under-1mb.jpg" alt="OmniChat Logo" width="220" />
+  </a>
+</p>
+
 <!-- Animated Typing Header -->
 <p align="center">
   <a href="https://omnichat-studio.vercel.app">
@@ -228,21 +235,23 @@ flowchart LR
 ```text
 OmniChat/
 ├── api/
-│   └── index.py              # Vercel serverless entrypoint for FastAPI
-├── backend/                  # Python FastAPI backend (/api/v1)
-│   └── .env                  # Local backend environment variables (gitignored)
+│   └── index.py                           # Vercel serverless entrypoint for FastAPI
+├── backend/                               # Python FastAPI backend (/api/v1)
+│   └── .env                               # Local backend environment variables (gitignored)
 ├── docs/
-│   └── cards/                # Animated purple-bordered SVG capability cards
+│   ├── assets/
+│   │   └── omnichat-logo-under-1mb.jpg    # OmniChat logo displayed in README hero
+│   └── cards/                             # Animated purple-bordered SVG capability cards
 │       ├── hybrid-ai.svg
 │       ├── arena.svg
 │       ├── power-mode.svg
 │       └── multimodal.svg
-├── frontend/                 # Vite + React + TypeScript application
-│   ├── public/               # Static assets & Search Console verification file
+├── frontend/                              # Vite + React + TypeScript application
+│   ├── public/                            # Static assets & Search Console verification file
 │   └── src/
-│       ├── components/       # OmniChatLogo, ThemeToggle, LandingFooter
-│       └── pages/            # LoginPage, RegisterPage, PrivacyPolicy (/privacy)
-└── vercel.json               # /api/(.*) rewrite + SPA fallback to /index.html
+│       ├── components/                    # OmniChatLogo, ThemeToggle, LandingFooter
+│       └── pages/                         # LoginPage, RegisterPage, PrivacyPolicy (/privacy)
+└── vercel.json                            # /api/(.*) rewrite + SPA fallback to /index.html
 ```
 
 ---
@@ -297,7 +306,7 @@ npm run build       # tsc -b && vite build
 
 * **Minimal OAuth Scopes:** Google and GitHub OAuth request only `openid`, `email`, and `profile` &#8212; no Gmail, Drive, Contacts, or private repo access.
 * **Row-Level Security (RLS):** PostgreSQL policies isolate threads, comparisons, and saved keys per authenticated user.
-* **AES-GCM BYOK Keys:** Power Mode keys are encrypted at rest, decrypted strictly in server memory for active inference calls, and never returned in plaintext to the browser.
+* **AES-GCM BYOK Keys:** Power Mode keys are encrypted at rest, decrypted strictly in server memory for active inference calls, and not returned in plaintext to the browser.
 * **Google Limited Use Compliance:** Documented at [`/privacy`](https://omnichat-studio.vercel.app/privacy), adhering to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy). Users can delete threads in-app, revoke OAuth grants anytime, or request full deletion via `baghelsanskarsingh43@gmail.com`.
 * **Vercel Routing (`vercel.json`):** Rewrites `/api/(.*)` to `/api/index.py` first, then falls back non-API paths (`/((?!api/).*)`) to `/index.html` so direct hits to `/privacy`, `/login`, and `/register` resolve cleanly. Keep the Google Search Console HTML file inside `frontend/public/` so domain ownership stays active.
 
